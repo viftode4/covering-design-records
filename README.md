@@ -2,12 +2,12 @@
 
 [![DOI](https://zenodo.org/badge/github/1502940820.svg)](https://doi.org/10.5281/zenodo.25408531)
 
-- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.2.0 Archive**: [10.5281/zenodo.25420648](https://doi.org/10.5281/zenodo.25420648) · **v1.1.0**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
+- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.3.0 Archive (29 records, −224 blocks)**: [10.5281/zenodo.25424984](https://doi.org/10.5281/zenodo.25424984) · **v1.2.0**: [10.5281/zenodo.25420648](https://doi.org/10.5281/zenodo.25420648) · **v1.1.0**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
 
 Twenty-nine verified upper-bound improvements (**−224 blocks cumulative** against live standings) for combinatorial covering designs $C(v, k, t)$ across $t = 4$, $t = 5$, and $t = 6$, all live-checked against the [Covering Repository](https://www.coveringrepository.com/) (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026) and [Cairn Commons](https://cairn-commons.com/problems/covering-designs) on **2026-12-19 – 2026-12-20**.
 
 - **Cumulative verified records (Waves 1–5, all 29 live-checked)**: **29 parameter sets** (**−224 blocks** net vs live board: **5 new records / −13 blocks in Wave 5**, **10 records / −53 blocks in Wave 4**, **8 records / −144 blocks in Wave 3**, **6 records / −14 blocks in Waves 1–2**)
-- **Independent third-party verification**: **6 records** (`C-196`–`C-201`, including Wave 3's headline **−60** record `C(29,11,5) <= 484`) are already independently server-side machine-verified on Cairn Commons; all 22 remaining active records strictly beat both live Covering Repository and Cairn Commons (including `C(29,12,5) <= 287`, beating Cairn Commons `C-114` `291` by 4 blocks) and are queued for subsequent claim windows
+- **Independent third-party verification**: **7 records** (`C-196`–`C-202`, including Wave 3's headline **−60** record `C(29,11,5) <= 484` and **−32** record `C(27,10,5) <= 575`) are already independently server-side machine-verified on Cairn Commons; all 21 remaining active records strictly beat both live Covering Repository and Cairn Commons (including `C(29,12,5) <= 287`, beating Cairn Commons `C-114` `291` by 4 blocks) and are queued for subsequent claim windows
 - **Format compliance**: All 29 files under [`submissions/`](submissions/) follow strict canonical format — 1-based elements (`1..v`), one sorted $k$-block per line, single ASCII space delimiter, LF line endings, zero headers/comments/blank lines/duplicate blocks
 - **Local independent double verification**: Every file passes both our standalone, zero-shared-code C++ combinadic verifier ([`verify_cover.cpp`](verify_cover.cpp)) and our pure-Python exact subset-coverage & SHA-256 checker ([`verify_all_submissions.py`](verify_all_submissions.py))
 
@@ -47,7 +47,7 @@ Twenty-nine verified upper-bound improvements (**−224 blocks cumulative** agai
 | Parameter `C(v,k,t)` | Live Best `b` (2026-12-19) | **New Record `b`** | Improvement | Known Lower Bound | $\binom{v}{t}$ | Previous Holder (Date) | Record File | Cairn Commons Status | SHA-256 (prefix) |
 |---|---:|---:|---:|---:|---:|---|---|---|---|
 | **C(29, 11, 5)** | 544 | **484** | **−60** | 291 | 118,755 | Jan de Heer & Steve Muir (2016-10-14) | [`C_29_11_5_b484.txt`](submissions/C_29_11_5_b484.txt) | [`C-201`](https://cairn-commons.com/claims/C-201) (machine verified) | `3f38190ccc23` |
-| **C(27, 10, 5)** | 607 | **575** | **−32** | 422 | 80,730 | Giovanni Acerbi (2024-02-08) | [`C_27_10_5_b575.txt`](submissions/C_27_10_5_b575.txt) | Unclaimed (ready to submit) | `66a7efd9680e` |
+| **C(27, 10, 5)** | 607 | **575** | **−32** | 422 | 80,730 | Giovanni Acerbi (2024-02-08) | [`C_27_10_5_b575.txt`](submissions/C_27_10_5_b575.txt) | [`C-202`](https://cairn-commons.com/claims/C-202) (machine verified) | `66a7efd9680e` |
 | **C(26, 12, 5)** | 172 | **153** | **−19** | 120 | 65,780 | CR DP construction (2026-12-18) | [`C_26_12_5_b153.txt`](submissions/C_26_12_5_b153.txt) | Unclaimed (ready to submit) | `25b045851593` |
 | **C(28, 12, 5)** | 253 | **236** | **−17** | 168 | 98,280 | Jan de Heer & Steve Muir (2026-02-28) | [`C_28_12_5_b236.txt`](submissions/C_28_12_5_b236.txt) | Unclaimed (ready to submit) | `ff1eb55e5b64` |
 | **C(31, 11, 5)** | 654 | **649** | **−5** | 465 | 169,911 | Jan de Heer & Steve Muir (2026-02-28) | [`C_31_11_5_b649.txt`](submissions/C_31_11_5_b649.txt) | Unclaimed (ready to submit) | `2c53d67fb24e` |
