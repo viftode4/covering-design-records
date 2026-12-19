@@ -2,18 +2,30 @@
 
 [![DOI](https://zenodo.org/badge/github/1502940820.svg)](https://doi.org/10.5281/zenodo.25408531)
 
-- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.2.0 Archive (24 records, −211 blocks)**: [10.5281/zenodo.25420648](https://doi.org/10.5281/zenodo.25420648) · **v1.1.0**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
+- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.2.0 Archive**: [10.5281/zenodo.25420648](https://doi.org/10.5281/zenodo.25420648) · **v1.1.0**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
 
-Twenty-four verified upper-bound improvements (**−211 blocks cumulative** against live 2026-12-19 standings) for combinatorial covering designs $C(v, k, t)$ across $t = 4$, $t = 5$, and $t = 6$, all live-checked against the [Covering Repository](https://www.coveringrepository.com/) (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026) and [Cairn Commons](https://cairn-commons.com/problems/covering-designs) on **2026-12-19**.
+Twenty-nine verified upper-bound improvements (**−224 blocks cumulative** against live standings) for combinatorial covering designs $C(v, k, t)$ across $t = 4$, $t = 5$, and $t = 6$, all live-checked against the [Covering Repository](https://www.coveringrepository.com/) (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026) and [Cairn Commons](https://cairn-commons.com/problems/covering-designs) on **2026-12-19 – 2026-12-20**.
 
-- **Cumulative verified records (Waves 1–4, all 24 live-checked 2026-12-19)**: **24 parameter sets** (**−211 blocks** net vs live board: **10 new records / −53 blocks in Wave 4** including $t = 6$, **8 records / −144 blocks in Wave 3**, **6 records / −14 blocks in Waves 1–2**)
-- **Independent third-party verification**: **6 records** (`C-196`–`C-201`, including Wave 3's headline **−60** record `C(29,11,5) <= 484`) are already independently server-side machine-verified on Cairn Commons; all 17 remaining active records strictly beat both live Covering Repository and Cairn Commons (including `C(29,12,5) <= 287`, beating Cairn Commons `C-114` `291` by 4 blocks) and are queued for subsequent claim windows
-- **Format compliance**: All 24 files under [`submissions/`](submissions/) follow strict canonical format — 1-based elements (`1..v`), one sorted $k$-block per line, single ASCII space delimiter, LF line endings, zero headers/comments/blank lines/duplicate blocks
+- **Cumulative verified records (Waves 1–5, all 29 live-checked)**: **29 parameter sets** (**−224 blocks** net vs live board: **5 new records / −13 blocks in Wave 5**, **10 records / −53 blocks in Wave 4**, **8 records / −144 blocks in Wave 3**, **6 records / −14 blocks in Waves 1–2**)
+- **Independent third-party verification**: **6 records** (`C-196`–`C-201`, including Wave 3's headline **−60** record `C(29,11,5) <= 484`) are already independently server-side machine-verified on Cairn Commons; all 22 remaining active records strictly beat both live Covering Repository and Cairn Commons (including `C(29,12,5) <= 287`, beating Cairn Commons `C-114` `291` by 4 blocks) and are queued for subsequent claim windows
+- **Format compliance**: All 29 files under [`submissions/`](submissions/) follow strict canonical format — 1-based elements (`1..v`), one sorted $k$-block per line, single ASCII space delimiter, LF line endings, zero headers/comments/blank lines/duplicate blocks
 - **Local independent double verification**: Every file passes both our standalone, zero-shared-code C++ combinadic verifier ([`verify_cover.cpp`](verify_cover.cpp)) and our pure-Python exact subset-coverage & SHA-256 checker ([`verify_all_submissions.py`](verify_all_submissions.py))
 
 ---
 
-## Wave 4 New Records (10 Records / −53 Blocks — Live-Checked 2026-12-19)
+## Wave 5 New Records (5 Records / −13 Blocks — Live-Checked 2026-12-20)
+
+| Parameter `C(v,k,t)` | Live Best `b` (2026-12-20) | **New Record `b`** | Improvement | Known Lower Bound | $\binom{v}{t}$ | Previous Holder (Date) | Record File | Cairn Commons Status | SHA-256 (prefix) |
+|---|---:|---:|---:|---:|---:|---|---|---|---|
+| **C(39, 9, 4)** | 926 | **918** | **−8** | 681 | 82,251 | Jan de Heer & Steve Muir (2026-02-28) | [`C_39_9_4_b918.txt`](submissions/C_39_9_4_b918.txt) | Unclaimed (ready to submit) | `100e8b4f227e` |
+| **C(31, 9, 4)** | 385 | **383** | **−2** | 286 | 31,465 | Anastasios Tampakis (2018-12-14) | [`C_31_9_4_b383.txt`](submissions/C_31_9_4_b383.txt) | Unclaimed (ready to submit) | `57a9c3851a02` |
+| **C(30, 9, 4)** | 345 | **344** | **−1** | 257 | 27,405 | Anastasios Tampakis (2019-10-05) | [`C_30_9_4_b344.txt`](submissions/C_30_9_4_b344.txt) | Unclaimed (ready to submit) | `dd2f33816706` |
+| **C(19, 10, 6)** | 230 | **229** | **−1** | 187 | 27,132 | Jan de Heer & Steve Muir (2005-12-12) | [`C_19_10_6_b229.txt`](submissions/C_19_10_6_b229.txt) | Unclaimed (ready to submit) | `418edff76bd2` |
+| **C(17, 10, 6)** | 118 | **117** | **−1** | 89 | 12,376 | Jan de Heer & Steve Muir (2007-11-30) | [`C_17_10_6_b117.txt`](submissions/C_17_10_6_b117.txt) | Unclaimed (ready to submit) | `cc5c8c1dec08` |
+
+---
+
+## Wave 4 Records (10 Records / −53 Blocks — Live-Checked 2026-12-19)
 
 | Parameter `C(v,k,t)` | Live Best `b` (2026-12-19) | **New Record `b`** | Improvement | Known Lower Bound | $\binom{v}{t}$ | Previous Holder (Date) | Record File | Cairn Commons Status | SHA-256 (prefix) |
 |---|---:|---:|---:|---:|---:|---|---|---|---|
@@ -57,7 +69,7 @@ Twenty-four verified upper-bound improvements (**−211 blocks cumulative** agai
 | **C(35, 13, 4)** | 124 | **121** | **−3** | 100 | 52,360 | Franco Atzeni (2025-10-15) | [`C_35_13_4_b121.txt`](submissions/C_35_13_4_b121.txt) | Matches [`C-132`](https://cairn-commons.com/claims/C-132) (`@kvnloo`, 2026-12-08) | `45502f9c2f01` |
 
 - **Machine-readable manifest**: [`records.tsv`](records.tsv)
-- **Cryptographic checksums** (24 record `.txt` files + `verify_cover.cpp`): [`SHA256SUMS.txt`](SHA256SUMS.txt)
+- **Cryptographic checksums** (29 record `.txt` files + `verify_cover.cpp`): [`SHA256SUMS.txt`](SHA256SUMS.txt)
 - **Full search & cascade log**: [`records/verified_vkt_records.jsonl`](records/verified_vkt_records.jsonl)
 
 > *Archive note*: Five additional improvements found against our 2026-12-14 CSV snapshot were excluded from `submissions/` after live checks on 2026-12-19 showed newer Covering Repository records from Dec 16–18: `C(36,14,4)=103` (matched 12-17), `C(37,14,4)=108` (surpassed to 107 on 12-17), `C(24,10,4)=86` (matched 12-18 by Adam Faust), `C(28,10,4)=149` (surpassed to 147 on 12-16 by Luciano R. & Giovanni Acerbi), and `C(22,10,6)=707` (surpassed to 701 on 12-16 by Bluskov & Sidorenko).
