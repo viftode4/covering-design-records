@@ -2,24 +2,24 @@
 
 [![DOI](https://zenodo.org/badge/github/1502940820.svg)](https://doi.org/10.5281/zenodo.25408531)
 
-- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.1.0 Archive (14 records, −159 blocks)**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0 Archive**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
+- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.1.0 Archive (14 records, −158 blocks vs live 2026-12-19)**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0 Archive**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
 
-Fourteen verified upper-bound improvements (**−159 blocks cumulative**) for combinatorial covering designs $C(v, k, t)$ across $t = 4$ and $t = 5$, benchmarked against the [Covering Repository](https://www.coveringrepository.com/) (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026) and [Cairn Commons](https://cairn-commons.com/problems/covering-designs).
+Fourteen verified upper-bound improvements (**−158 blocks cumulative** against live 2026-12-19 standings) for combinatorial covering designs $C(v, k, t)$ across $t = 4$ and $t = 5$, live-checked against the [Covering Repository](https://www.coveringrepository.com/) (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026) and [Cairn Commons](https://cairn-commons.com/problems/covering-designs) on **2026-12-19**.
 
-- **Cumulative verified records (Waves 1–3)**: **14 parameter sets** (**−159 blocks** net: **8 new records / −145 blocks in Wave 3**, **6 records / −14 blocks in Waves 1–2**)
+- **Cumulative verified records (Waves 1–3, all live-checked 2026-12-19)**: **14 parameter sets** (**−158 blocks** net vs live board: **8 new records / −144 blocks in Wave 3**, **6 records / −14 blocks in Waves 1–2**)
 - **Independent third-party verification**: 5 Wave 1–2 records (`C-196`–`C-200`) are already independently server-side machine-verified on Cairn Commons; all 8 Wave 3 records are checked zero-collision on Cairn Commons (queued for submission after the account's claim cooldown)
 - **Format compliance**: All 14 files under [`submissions/`](submissions/) follow strict canonical format — 1-based elements (`1..v`), one sorted $k$-block per line, single ASCII space delimiter, LF line endings, zero headers/comments/blank lines/duplicate blocks
 - **Local independent double verification**: Every file passes both our standalone, zero-shared-code C++ combinadic verifier ([`verify_cover.cpp`](verify_cover.cpp)) and our pure-Python exact subset-coverage & SHA-256 checker ([`verify_all_submissions.py`](verify_all_submissions.py))
 
 ---
 
-## Wave 3 New Records (8 Records / −145 Blocks — Discovered 2026-12-19)
+## Wave 3 New Records (8 Records / −144 Blocks — Live-Checked 2026-12-19)
 
-| Parameter `C(v,k,t)` | Baseline `b` (CR 2026-12-14) | **New Record `b`** | Improvement | Known Lower Bound | $\binom{v}{t}$ | Previous Holder (Date) | Record File | Cairn Commons Status | SHA-256 (prefix) |
+| Parameter `C(v,k,t)` | Live Best `b` (2026-12-19) | **New Record `b`** | Improvement | Known Lower Bound | $\binom{v}{t}$ | Previous Holder (Date) | Record File | Cairn Commons Status | SHA-256 (prefix) |
 |---|---:|---:|---:|---:|---:|---|---|---|---|
 | **C(29, 11, 5)** | 544 | **484** | **−60** | 291 | 118,755 | Jan de Heer & Steve Muir (2016-10-14) | [`C_29_11_5_b484.txt`](submissions/C_29_11_5_b484.txt) | Unclaimed (ready to submit) | `3f38190ccc23` |
 | **C(27, 10, 5)** | 607 | **575** | **−32** | 422 | 80,730 | Giovanni Acerbi (2024-02-08) | [`C_27_10_5_b575.txt`](submissions/C_27_10_5_b575.txt) | Unclaimed (ready to submit) | `66a7efd9680e` |
-| **C(26, 12, 5)** | 173 | **153** | **−20** | 120 | 65,780 | LJCR DP (2008-09-22) | [`C_26_12_5_b153.txt`](submissions/C_26_12_5_b153.txt) | Unclaimed (ready to submit) | `25b045851593` |
+| **C(26, 12, 5)** | 172 | **153** | **−19** | 120 | 65,780 | CR DP construction (2026-12-18) | [`C_26_12_5_b153.txt`](submissions/C_26_12_5_b153.txt) | Unclaimed (ready to submit) | `25b045851593` |
 | **C(28, 12, 5)** | 253 | **236** | **−17** | 168 | 98,280 | Jan de Heer & Steve Muir (2026-02-28) | [`C_28_12_5_b236.txt`](submissions/C_28_12_5_b236.txt) | Unclaimed (ready to submit) | `ff1eb55e5b64` |
 | **C(31, 11, 5)** | 654 | **649** | **−5** | 465 | 169,911 | Jan de Heer & Steve Muir (2026-02-28) | [`C_31_11_5_b649.txt`](submissions/C_31_11_5_b649.txt) | Unclaimed (ready to submit) | `2c53d67fb24e` |
 | **C(49, 15, 4)** | 275 | **270** | **−5** | 203 | 211,876 | Franco Atzeni (2025-12-16) | [`C_49_15_4_b270.txt`](submissions/C_49_15_4_b270.txt) | Unclaimed (ready to submit) | `f6c2593bd4c2` |
