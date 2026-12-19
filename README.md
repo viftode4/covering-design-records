@@ -1,5 +1,9 @@
 # Covering Design World Records (`C(v, k, t)`)
 
+[![DOI](https://zenodo.org/badge/github/1502940820.svg)](https://doi.org/10.5281/zenodo.25408531)
+
+- **Zenodo Archive (v1.0.0)**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532) · **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531)
+
 Six verified upper-bound improvements (**−14 blocks total**) for combinatorial covering designs $C(v, k, t)$, checked live against the [Covering Repository](https://www.coveringrepository.com/) on **2026-12-19** (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026).
 
 - **Active unbeaten world records (checked live 2026-12-19)**: **6 parameter sets** (**−14 blocks** net)

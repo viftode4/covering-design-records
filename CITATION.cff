@@ -5,6 +5,14 @@ type: dataset
 authors:
   - alias: "yuanminjie1-max"
 version: "1.0.0"
+doi: "10.5281/zenodo.25408532"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25408531"
+    description: "Concept DOI representing all versions of this dataset"
+  - type: doi
+    value: "10.5281/zenodo.25408532"
+    description: "Version v1.0.0 Zenodo archive"
 date-released: "2026-12-19"
 license: MIT
 repository-code: "https://github.com/yuanminjie1-max/covering-design-records"
