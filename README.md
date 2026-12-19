@@ -2,18 +2,35 @@
 
 [![DOI](https://zenodo.org/badge/github/1502940820.svg)](https://doi.org/10.5281/zenodo.25408531)
 
-- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.1.0 Archive (14 records, −158 blocks vs live 2026-12-19)**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0 Archive**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
+- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.1.0 Archive**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0 Archive**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
 
-Fourteen verified upper-bound improvements (**−158 blocks cumulative** against live 2026-12-19 standings) for combinatorial covering designs $C(v, k, t)$ across $t = 4$ and $t = 5$, live-checked against the [Covering Repository](https://www.coveringrepository.com/) (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026) and [Cairn Commons](https://cairn-commons.com/problems/covering-designs) on **2026-12-19**.
+Twenty-four verified upper-bound improvements (**−211 blocks cumulative** against live 2026-12-19 standings) for combinatorial covering designs $C(v, k, t)$ across $t = 4$, $t = 5$, and $t = 6$, all live-checked against the [Covering Repository](https://www.coveringrepository.com/) (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026) and [Cairn Commons](https://cairn-commons.com/problems/covering-designs) on **2026-12-19**.
 
-- **Cumulative verified records (Waves 1–3, all live-checked 2026-12-19)**: **14 parameter sets** (**−158 blocks** net vs live board: **8 new records / −144 blocks in Wave 3**, **6 records / −14 blocks in Waves 1–2**)
-- **Independent third-party verification**: **6 records** (`C-196`–`C-201`, including Wave 3's headline **−60** record `C(29,11,5) <= 484`) are independently server-side machine-verified on Cairn Commons; the remaining 7 Wave 3 records are confirmed zero-collision on Cairn Commons and queued for subsequent claim windows
-- **Format compliance**: All 14 files under [`submissions/`](submissions/) follow strict canonical format — 1-based elements (`1..v`), one sorted $k$-block per line, single ASCII space delimiter, LF line endings, zero headers/comments/blank lines/duplicate blocks
+- **Cumulative verified records (Waves 1–4, all 24 live-checked 2026-12-19)**: **24 parameter sets** (**−211 blocks** net vs live board: **10 new records / −53 blocks in Wave 4** including $t = 6$, **8 records / −144 blocks in Wave 3**, **6 records / −14 blocks in Waves 1–2**)
+- **Independent third-party verification**: **6 records** (`C-196`–`C-201`, including Wave 3's headline **−60** record `C(29,11,5) <= 484`) are already independently server-side machine-verified on Cairn Commons; all 17 remaining active records strictly beat both live Covering Repository and Cairn Commons (including `C(29,12,5) <= 287`, beating Cairn Commons `C-114` `291` by 4 blocks) and are queued for subsequent claim windows
+- **Format compliance**: All 24 files under [`submissions/`](submissions/) follow strict canonical format — 1-based elements (`1..v`), one sorted $k$-block per line, single ASCII space delimiter, LF line endings, zero headers/comments/blank lines/duplicate blocks
 - **Local independent double verification**: Every file passes both our standalone, zero-shared-code C++ combinadic verifier ([`verify_cover.cpp`](verify_cover.cpp)) and our pure-Python exact subset-coverage & SHA-256 checker ([`verify_all_submissions.py`](verify_all_submissions.py))
 
 ---
 
-## Wave 3 New Records (8 Records / −144 Blocks — Live-Checked 2026-12-19)
+## Wave 4 New Records (10 Records / −53 Blocks — Live-Checked 2026-12-19)
+
+| Parameter `C(v,k,t)` | Live Best `b` (2026-12-19) | **New Record `b`** | Improvement | Known Lower Bound | $\binom{v}{t}$ | Previous Holder (Date) | Record File | Cairn Commons Status | SHA-256 (prefix) |
+|---|---:|---:|---:|---:|---:|---|---|---|---|
+| **C(22, 11, 6)** | 342 | **324** | **−18** | 228 | 74,613 | Jan de Heer & Steve Muir (2008-09-26) | [`C_22_11_6_b324.txt`](submissions/C_22_11_6_b324.txt) | Unclaimed (ready to submit) | `ac1852942b24` |
+| **C(30, 12, 5)** | 349 | **335** | **−14** | 225 | 142,506 | kleszek (2016-11-09) | [`C_30_12_5_b335.txt`](submissions/C_30_12_5_b335.txt) | Unclaimed (ready to submit) | `66ae42f65cec` |
+| **C(29, 12, 5)** | 295 | **287** | **−8** | 203 | 118,755 | kleszek (2019-04-25) | [`C_29_12_5_b287.txt`](submissions/C_29_12_5_b287.txt) | Beats [`C-114`](https://cairn-commons.com/claims/C-114) (`291` → `287`, −4) | `db45cd3e07c5` |
+| **C(46, 15, 4)** | 211 | **208** | **−3** | 138 | 163,185 | Franco Atzeni (2025-03-23) | [`C_46_15_4_b208.txt`](submissions/C_46_15_4_b208.txt) | Unclaimed (ready to submit) | `0afdb974d1c9` |
+| **C(23, 11, 5)** | 131 | **128** | **−3** | 99 | 33,649 | Jan de Heer & Steve Muir (2005-07-25) | [`C_23_11_5_b128.txt`](submissions/C_23_11_5_b128.txt) | Unclaimed (ready to submit) | `5563107741a6` |
+| **C(21, 10, 5)** | 145 | **143** | **−2** | 114 | 20,349 | Jan de Heer & Steve Muir (2006-02-24) | [`C_21_10_5_b143.txt`](submissions/C_21_10_5_b143.txt) | Unclaimed (ready to submit) | `713a6a410ab9` |
+| **C(25, 12, 5)** | 133 | **131** | **−2** | 96 | 53,130 | Jan de Heer & Steve Muir (2009-09-25) | [`C_25_12_5_b131.txt`](submissions/C_25_12_5_b131.txt) | Unclaimed (ready to submit) | `b79aa5f693a4` |
+| **C(37, 15, 4)** | 93 | **92** | **−1** | 72 | 66,045 | Franco Atzeni (2024-10-09) | [`C_37_15_4_b92.txt`](submissions/C_37_15_4_b92.txt) | Unclaimed (ready to submit) | `8c33c203b9b9` |
+| **C(22, 11, 5)** | 108 | **107** | **−1** | 84 | 26,334 | Jan de Heer & Steve Muir (2017-09-10) | [`C_22_11_5_b107.txt`](submissions/C_22_11_5_b107.txt) | Unclaimed (ready to submit) | `15811db0d51d` |
+| **C(20, 11, 6)** | 172 | **171** | **−1** | 119 | 38,760 | Jan de Heer & Steve Muir (2006-06-26) | [`C_20_11_6_b171.txt`](submissions/C_20_11_6_b171.txt) | Unclaimed (ready to submit) | `13a1e7abb0fd` |
+
+---
+
+## Wave 3 Records (8 Records / −144 Blocks — Live-Checked 2026-12-19)
 
 | Parameter `C(v,k,t)` | Live Best `b` (2026-12-19) | **New Record `b`** | Improvement | Known Lower Bound | $\binom{v}{t}$ | Previous Holder (Date) | Record File | Cairn Commons Status | SHA-256 (prefix) |
 |---|---:|---:|---:|---:|---:|---|---|---|---|
@@ -40,10 +57,10 @@ Fourteen verified upper-bound improvements (**−158 blocks cumulative** against
 | **C(35, 13, 4)** | 124 | **121** | **−3** | 100 | 52,360 | Franco Atzeni (2025-10-15) | [`C_35_13_4_b121.txt`](submissions/C_35_13_4_b121.txt) | Matches [`C-132`](https://cairn-commons.com/claims/C-132) (`@kvnloo`, 2026-12-08) | `45502f9c2f01` |
 
 - **Machine-readable manifest**: [`records.tsv`](records.tsv)
-- **Cryptographic checksums** (14 record `.txt` files + `verify_cover.cpp`): [`SHA256SUMS.txt`](SHA256SUMS.txt)
+- **Cryptographic checksums** (24 record `.txt` files + `verify_cover.cpp`): [`SHA256SUMS.txt`](SHA256SUMS.txt)
 - **Full search & cascade log**: [`records/verified_vkt_records.jsonl`](records/verified_vkt_records.jsonl)
 
-> *Archive note*: Two additional designs originally found during our 2026-12-14 sweep (`C(36,14,4) = 103` and `C(37,14,4) = 108`) were matched (`103`) and surpassed (`107`) on `coveringrepository.com` on 2026-12-17 by Franco Atzeni, and were excluded from `submissions/`.
+> *Archive note*: Five additional improvements found against our 2026-12-14 CSV snapshot were excluded from `submissions/` after live checks on 2026-12-19 showed newer Covering Repository records from Dec 16–18: `C(36,14,4)=103` (matched 12-17), `C(37,14,4)=108` (surpassed to 107 on 12-17), `C(24,10,4)=86` (matched 12-18 by Adam Faust), `C(28,10,4)=149` (surpassed to 147 on 12-16 by Luciano R. & Giovanni Acerbi), and `C(22,10,6)=707` (surpassed to 701 on 12-16 by Bluskov & Sidorenko).
 
 ---
 
@@ -78,7 +95,7 @@ Or verify any single file directly (zero dependencies, C++14+):
 
 ```bash
 g++ -O3 -std=c++14 verify_cover.cpp -o verify_cover
-./verify_cover submissions/C_29_11_5_b484.txt 29 11 5 5 --expect-b 484
+./verify_cover submissions/C_22_11_6_b324.txt 22 11 6 6 --expect-b 324
 ```
 
 ### 3. Verify SHA-256 Checksums

@@ -1,18 +1,18 @@
 cff-version: 1.2.0
 message: "If you reference or verify these covering design upper bounds, please cite this dataset."
-title: "Fourteen New Covering Design Upper Bounds C(v, k, t) (-159 Blocks) with Independent Verifier and Solver Suite"
+title: "Twenty-Four New Covering Design Upper Bounds C(v, k, t) (-211 Blocks across t = 4, 5, 6) with Independent Verifier and Solver Suite"
 type: dataset
 authors:
   - alias: "yuanminjie1-max"
-version: "1.1.0"
-doi: "10.5281/zenodo.25413933"
+version: "1.2.0"
+doi: "10.5281/zenodo.25408531"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25408531"
     description: "Concept DOI representing all versions of this dataset"
   - type: doi
     value: "10.5281/zenodo.25413933"
-    description: "Version v1.1.0 Zenodo archive (14 records, -159 blocks)"
+    description: "Version v1.1.0 Zenodo archive (14 records, -158 blocks)"
   - type: doi
     value: "10.5281/zenodo.25408532"
     description: "Version v1.0.0 Zenodo archive (6 records, -14 blocks)"
