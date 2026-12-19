@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/github/1502940820.svg)](https://doi.org/10.5281/zenodo.25408531)
 
-- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.3.0 Archive (29 records, −224 blocks)**: [10.5281/zenodo.25424984](https://doi.org/10.5281/zenodo.25424984) · **v1.2.0**: [10.5281/zenodo.25420648](https://doi.org/10.5281/zenodo.25420648) · **v1.1.0**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
+- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.4.0 Archive (`b=11, t=4` Lower-Bound Proof Bundle + 29 Upper-Bound Records)**: [10.5281/zenodo.25430379](https://doi.org/10.5281/zenodo.25430379) · **v1.3.0**: [10.5281/zenodo.25424984](https://doi.org/10.5281/zenodo.25424984) · **v1.2.0**: [10.5281/zenodo.25420648](https://doi.org/10.5281/zenodo.25420648) · **v1.1.0**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
 
 Twenty-nine verified upper-bound improvements (**−224 blocks cumulative** against live standings) for combinatorial covering designs $C(v, k, t)$ across $t = 4$, $t = 5$, and $t = 6$, all live-checked against the [Covering Repository](https://www.coveringrepository.com/) (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026) and [Cairn Commons](https://cairn-commons.com/problems/covering-designs) on **2026-12-19 – 2026-12-20**.
 
@@ -27,7 +27,7 @@ In addition to upper-bound constructions, [`proofs_lower_bounds/b11_t4/`](proofs
 - **23 Additional Improved Lower Bounds** (**27 net-new cells total**): 3 direct $t=4$ bounds (`C(30,20,4)`, `C(33,22,4)`, `C(35,23,4)`: `11 -> 12`) + 20 Schönheim upward cascades across $t \in \{5, 6, 7, 8\}$ (up to `C(34,24,8): 51 -> 56`).
 - **Proof Methodology & Independent Verification**:
   - Dual complement-hypergraph Non-Star Lifting (Lemma 3) + 8-case progressive $S_{11}$ symmetry breaking (`forbid_u4`, Lemma 5) + **pure 64-bit integer weak-duality clause branching** (`P * comp_W(e) > Q * S`, zero floating-point trust, Lemma 6) + exact HiGHS MILP exclusion + brute-force positive-control coverings (`C(37,25,4)=11`, `C(25,17,4)=11`, both verified 100% by `verify_cover.cpp`).
-  - Full paper: [`PROOF_THEOREM_B11_T4.md`](proofs_lower_bounds/b11_t4/PROOF_THEOREM_B11_T4.md) · Exact C++14 prover: [`prove_b11_t4.cpp`](proofs_lower_bounds/b11_t4/prove_b11_t4.cpp) · Independent Python auditor: [`verify_all_proofs.py`](proofs_lower_bounds/b11_t4/verify_all_proofs.py) · 27-cell table: [`results_table.tsv`](proofs_lower_bounds/b11_t4/results_table.tsv) · Checksums: [`proofs_lower_bounds/b11_t4/SHA256SUMS.txt`](proofs_lower_bounds/b11_t4/SHA256SUMS.txt)
+  - Full paper: [`PROOF_THEOREM_B11_T4.md`](proofs_lower_bounds/b11_t4/PROOF_THEOREM_B11_T4.md) · Exact C++14 prover: [`prove_b11_t4.cpp`](proofs_lower_bounds/b11_t4/prove_b11_t4.cpp) · Independent Python auditor: [`verify_all_proofs.py`](proofs_lower_bounds/b11_t4/verify_all_proofs.py) · 27-cell table: [`results_table.tsv`](proofs_lower_bounds/b11_t4/results_table.tsv) · Checksums: [`proofs_lower_bounds/b11_t4/SHA256SUMS.txt`](proofs_lower_bounds/b11_t4/SHA256SUMS.txt) · Permanent Zenodo DOI (`v1.4.0`): [10.5281/zenodo.25430379](https://doi.org/10.5281/zenodo.25430379)
 
 ---
 

@@ -5,11 +5,14 @@ type: dataset
 authors:
   - alias: "yuanminjie1-max"
 version: "1.4.0"
-doi: "10.5281/zenodo.25408531"
+doi: "10.5281/zenodo.25430379"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25408531"
     description: "Concept DOI representing all versions of this dataset"
+  - type: doi
+    value: "10.5281/zenodo.25430379"
+    description: "Version v1.4.0 Zenodo archive (b=11,t=4 lower-bound proof bundle + 29 upper-bound records)"
   - type: doi
     value: "10.5281/zenodo.25424984"
     description: "Version v1.3.0 Zenodo archive (29 upper-bound records across t=4,5,6; -224 blocks)"
