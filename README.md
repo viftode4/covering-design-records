@@ -19,8 +19,8 @@ Six verified upper-bound improvements (**−14 blocks total**) for combinatorial
 | **C(43, 14, 4)** | 218 | **214** | **−4** | 151 | 123,410 | Franco Atzeni (2025-10-15) | [`C_43_14_4_b214.txt`](submissions/C_43_14_4_b214.txt) | [`C-196`](https://cairn-commons.com/claims/C-196) (machine verified) | `55f4029454f7` |
 | **C(39, 13, 4)** | 195 | **192** | **−3** | 135 | 82,251 | Franco Atzeni (2025-10-15) | [`C_39_13_4_b192.txt`](submissions/C_39_13_4_b192.txt) | [`C-197`](https://cairn-commons.com/claims/C-197) (machine verified) | `b9b281856924` |
 | **C(40, 13, 4)** | 219 | **217** | **−2** | 151 | 91,390 | Franco Atzeni (2025-03-23) | [`C_40_13_4_b217.txt`](submissions/C_40_13_4_b217.txt) | [`C-198`](https://cairn-commons.com/claims/C-198) (machine verified) | `9835d0cafc22` |
-| **C(40, 14, 4)** | 150 | **149** | **−1** | 112 | 91,390 | Franco Atzeni (2025-10-15) | [`C_40_14_4_b149.txt`](submissions/C_40_14_4_b149.txt) | [`C-199`](https://cairn-commons.com/claims/C-199) (submitted, checker queued) | `cc2e30698aed` |
-| **C(41, 14, 4)** | 160 | **159** | **−1** | 118 | 101,270 | Giovanni Acerbi (2023-05-05) | [`C_41_14_4_b159.txt`](submissions/C_41_14_4_b159.txt) | [`C-200`](https://cairn-commons.com/claims/C-200) (submitted, checker queued) | `ac8dd45c029b` |
+| **C(40, 14, 4)** | 150 | **149** | **−1** | 112 | 91,390 | Franco Atzeni (2025-10-15) | [`C_40_14_4_b149.txt`](submissions/C_40_14_4_b149.txt) | [`C-199`](https://cairn-commons.com/claims/C-199) (machine verified) | `cc2e30698aed` |
+| **C(41, 14, 4)** | 160 | **159** | **−1** | 118 | 101,270 | Giovanni Acerbi (2023-05-05) | [`C_41_14_4_b159.txt`](submissions/C_41_14_4_b159.txt) | [`C-200`](https://cairn-commons.com/claims/C-200) (machine verified) | `ac8dd45c029b` |
 | **C(35, 13, 4)** | 124 | **121** | **−3** | 100 | 52,360 | Franco Atzeni (2025-10-15) | [`C_35_13_4_b121.txt`](submissions/C_35_13_4_b121.txt) | Matches [`C-132`](https://cairn-commons.com/claims/C-132) (`@kvnloo`, 2026-12-08) | `45502f9c2f01` |
 
 - **Machine-readable manifest**: [`records.tsv`](records.tsv)
