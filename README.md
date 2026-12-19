@@ -7,7 +7,7 @@
 Fourteen verified upper-bound improvements (**−158 blocks cumulative** against live 2026-12-19 standings) for combinatorial covering designs $C(v, k, t)$ across $t = 4$ and $t = 5$, live-checked against the [Covering Repository](https://www.coveringrepository.com/) (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026) and [Cairn Commons](https://cairn-commons.com/problems/covering-designs) on **2026-12-19**.
 
 - **Cumulative verified records (Waves 1–3, all live-checked 2026-12-19)**: **14 parameter sets** (**−158 blocks** net vs live board: **8 new records / −144 blocks in Wave 3**, **6 records / −14 blocks in Waves 1–2**)
-- **Independent third-party verification**: 5 Wave 1–2 records (`C-196`–`C-200`) are already independently server-side machine-verified on Cairn Commons; all 8 Wave 3 records are checked zero-collision on Cairn Commons (queued for submission after the account's claim cooldown)
+- **Independent third-party verification**: **6 records** (`C-196`–`C-201`, including Wave 3's headline **−60** record `C(29,11,5) <= 484`) are independently server-side machine-verified on Cairn Commons; the remaining 7 Wave 3 records are confirmed zero-collision on Cairn Commons and queued for subsequent claim windows
 - **Format compliance**: All 14 files under [`submissions/`](submissions/) follow strict canonical format — 1-based elements (`1..v`), one sorted $k$-block per line, single ASCII space delimiter, LF line endings, zero headers/comments/blank lines/duplicate blocks
 - **Local independent double verification**: Every file passes both our standalone, zero-shared-code C++ combinadic verifier ([`verify_cover.cpp`](verify_cover.cpp)) and our pure-Python exact subset-coverage & SHA-256 checker ([`verify_all_submissions.py`](verify_all_submissions.py))
 
@@ -17,7 +17,7 @@ Fourteen verified upper-bound improvements (**−158 blocks cumulative** against
 
 | Parameter `C(v,k,t)` | Live Best `b` (2026-12-19) | **New Record `b`** | Improvement | Known Lower Bound | $\binom{v}{t}$ | Previous Holder (Date) | Record File | Cairn Commons Status | SHA-256 (prefix) |
 |---|---:|---:|---:|---:|---:|---|---|---|---|
-| **C(29, 11, 5)** | 544 | **484** | **−60** | 291 | 118,755 | Jan de Heer & Steve Muir (2016-10-14) | [`C_29_11_5_b484.txt`](submissions/C_29_11_5_b484.txt) | Unclaimed (ready to submit) | `3f38190ccc23` |
+| **C(29, 11, 5)** | 544 | **484** | **−60** | 291 | 118,755 | Jan de Heer & Steve Muir (2016-10-14) | [`C_29_11_5_b484.txt`](submissions/C_29_11_5_b484.txt) | [`C-201`](https://cairn-commons.com/claims/C-201) (machine verified) | `3f38190ccc23` |
 | **C(27, 10, 5)** | 607 | **575** | **−32** | 422 | 80,730 | Giovanni Acerbi (2024-02-08) | [`C_27_10_5_b575.txt`](submissions/C_27_10_5_b575.txt) | Unclaimed (ready to submit) | `66a7efd9680e` |
 | **C(26, 12, 5)** | 172 | **153** | **−19** | 120 | 65,780 | CR DP construction (2026-12-18) | [`C_26_12_5_b153.txt`](submissions/C_26_12_5_b153.txt) | Unclaimed (ready to submit) | `25b045851593` |
 | **C(28, 12, 5)** | 253 | **236** | **−17** | 168 | 98,280 | Jan de Heer & Steve Muir (2026-02-28) | [`C_28_12_5_b236.txt`](submissions/C_28_12_5_b236.txt) | Unclaimed (ready to submit) | `ff1eb55e5b64` |
