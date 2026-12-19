@@ -1,0 +1,40 @@
+# Compiled binaries & build artifacts
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+*.out
+verify_cover
+cover_vkt
+cover_vktm
+turan_vktm
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Working runtime directories & intermediate cascades
+runs/
+runs_vkt/
+seeds/
+records/*.txt
+records/intermediate/
+
+# External / third-party archive dumps & local screening caches
+ljcr_coverdata.json
+ljcr_coverdata_2026.json
+ljcr_covering_code.py
+CoveringRepositoryArchiveVKT.txt
+systems_*.csv
+export.csv
+wynand_*.tsv
+fetch_plan.json
+targets_*.json
+exclude_*.txt
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
