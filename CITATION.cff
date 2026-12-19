@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you reference or verify these covering design upper bounds, please cite this dataset."
+title: "Six New Covering Design Upper Bounds C(v, k, t) with Independent Verifier and Solver Suite"
+type: dataset
+authors:
+  - alias: "yuanminjie1-max"
+version: "1.0.0"
+date-released: "2026-12-19"
+license: MIT
+repository-code: "https://github.com/yuanminjie1-max/covering-design-records"
+keywords:
+  - combinatorial designs
+  - covering designs
+  - local search
+  - upper bounds

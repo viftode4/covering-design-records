@@ -1,0 +1,20 @@
+{
+  "title": "Six New Covering Design Upper Bounds C(v, k, t) with Independent Verifier and Solver Suite",
+  "description": "Six verified world-record upper-bound improvements for combinatorial covering designs C(v, k, t) (net -14 blocks against coveringrepository.com live standings verified on 2026-12-19): C(43,14,4) <= 214 (-4), C(35,13,4) <= 121 (-3), C(39,13,4) <= 192 (-3), C(40,13,4) <= 217 (-2), C(40,14,4) <= 149 (-1), and C(41,14,4) <= 159 (-1). Includes canonical 1-based submission files, SHA-256 checksums, a standalone zero-shared-code C++ verifier (verify_cover.cpp), a pure-Python verification suite, and the C++ incremental local-search solver.",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "yuanminjie1-max"
+    }
+  ],
+  "keywords": [
+    "combinatorial designs",
+    "covering designs",
+    "C(v,k,t)",
+    "local search",
+    "upper bounds",
+    "discrete mathematics"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}

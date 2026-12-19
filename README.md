@@ -1,31 +1,33 @@
 # Covering Design World Records (`C(v, k, t)`)
 
-Verified upper-bound improvements for combinatorial covering designs $C(v, k, t)$ against the live [Covering Repository](https://www.coveringrepository.com/) (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026).
+Six verified upper-bound improvements (**−14 blocks total**) for combinatorial covering designs $C(v, k, t)$, checked live against the [Covering Repository](https://www.coveringrepository.com/) on **2026-12-19** (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026).
 
-- **Verified new world records**: **8 distinct parameter sets** (`-16` blocks cumulative across 16 record-breaking improvements; 8/14 = **57.1%** hit rate across Waves 1–2)
-- **Format compliance**: All 8 files under [`submissions/`](submissions/) follow strict submission format (1-based elements `1..v`, one sorted $k$-subset per line, single space delimiter, ASCII LF, zero headers/comments/blank lines/duplicate blocks) — directly compatible with WSV 2.0.8 and standard LJCR/CR verifiers
-- **Independent verification**: Every file passes both our zero-shared-code C++ combinadic verifier ([`verify_cover.cpp`](verify_cover.cpp)) and an independent pure-Python exact subset-coverage & formatting checker ([`verify_all_submissions.py`](verify_all_submissions.py))
+- **Active unbeaten world records (checked live 2026-12-19)**: **6 parameter sets** (**−14 blocks** net)
+- **Format compliance**: All 6 files under [`submissions/`](submissions/) follow strict canonical format — 1-based elements (`1..v`), one sorted $k$-block per line, single ASCII space delimiter, LF line endings, zero headers/comments/blank lines/duplicate blocks
+- **Independent verification**: Every file passes both our standalone, zero-shared-code C++ combinadic verifier ([`verify_cover.cpp`](verify_cover.cpp)) and an independent pure-Python exact subset-coverage & SHA-256 checker ([`verify_all_submissions.py`](verify_all_submissions.py))
 
 ---
 
-## Leaderboard (8 Verified Records / −16 Blocks)
+## Verified World-Record Leaderboard (Live-Checked 2026-12-19)
 
-| Parameter `C(v,k,t)` | Previous Best `b` | New Record `b` | Improvement | Known Lower Bound | $\binom{v}{t}$ | Previous Holder (Date) | Submission File | SHA-256 (prefix) |
+| Parameter `C(v,k,t)` | Live Best `b` (2026-12-19) | **New Record `b`** | Improvement | Known Lower Bound | $\binom{v}{t}$ | Previous Holder (Date) | Record File | SHA-256 (prefix) |
 |---|---:|---:|---:|---:|---:|---|---|---|
 | **C(43, 14, 4)** | 218 | **214** | **−4** | 151 | 123,410 | Franco Atzeni (2025-10-15) | [`C_43_14_4_b214.txt`](submissions/C_43_14_4_b214.txt) | `55f4029454f7` |
 | **C(35, 13, 4)** | 124 | **121** | **−3** | 100 | 52,360 | Franco Atzeni (2025-10-15) | [`C_35_13_4_b121.txt`](submissions/C_35_13_4_b121.txt) | `45502f9c2f01` |
 | **C(39, 13, 4)** | 195 | **192** | **−3** | 135 | 82,251 | Franco Atzeni (2025-10-15) | [`C_39_13_4_b192.txt`](submissions/C_39_13_4_b192.txt) | `b9b281856924` |
 | **C(40, 13, 4)** | 219 | **217** | **−2** | 151 | 91,390 | Franco Atzeni (2025-03-23) | [`C_40_13_4_b217.txt`](submissions/C_40_13_4_b217.txt) | `9835d0cafc22` |
-| **C(36, 14, 4)** | 104 | **103** | **−1** | 85 | 58,905 | Franco Atzeni (2025-10-15) | [`C_36_14_4_b103.txt`](submissions/C_36_14_4_b103.txt) | `ce46663c7042` |
-| **C(37, 14, 4)** | 109 | **108** | **−1** | 90 | 66,045 | Franco Atzeni (2025-10-15) | [`C_37_14_4_b108.txt`](submissions/C_37_14_4_b108.txt) | `996587733d8a` |
 | **C(40, 14, 4)** | 150 | **149** | **−1** | 112 | 91,390 | Franco Atzeni (2025-10-15) | [`C_40_14_4_b149.txt`](submissions/C_40_14_4_b149.txt) | `cc2e30698aed` |
 | **C(41, 14, 4)** | 160 | **159** | **−1** | 118 | 101,270 | Giovanni Acerbi (2023-05-05) | [`C_41_14_4_b159.txt`](submissions/C_41_14_4_b159.txt) | `ac8dd45c029b` |
 
-Machine-readable manifest: [`records.tsv`](records.tsv) · Checksums: [`SHA256SUMS.txt`](SHA256SUMS.txt) · Discovery log (all 16 cascade steps): [`records/verified_vkt_records.jsonl`](records/verified_vkt_records.jsonl).
+- **Machine-readable manifest**: [`records.tsv`](records.tsv)
+- **Cryptographic checksums** (6 record `.txt` files + `verify_cover.cpp`): [`SHA256SUMS.txt`](SHA256SUMS.txt)
+- **Full search & cascade log**: [`records/verified_vkt_records.jsonl`](records/verified_vkt_records.jsonl)
+
+> *Archive note*: Two additional improvements originally found during our 2026-12-14 sweep (`C(36,14,4) = 103` and `C(37,14,4) = 108`) were matched (`103`) and surpassed (`107`) on `coveringrepository.com` on 2026-12-17 by Franco Atzeni, and have been removed from `submissions/` so this release contains exclusively active unbeaten upper bounds as of 2026-12-19.
 
 ---
 
-## Submission File Format Specification
+## File Format Specification
 
 Every file in [`submissions/`](submissions/) strictly satisfies:
 
@@ -39,37 +41,44 @@ Every file in [`submissions/`](submissions/) strictly satisfies:
 
 ## Independent Verification
 
-### 1. Pure-Python Format + Checksum + Exact Coverage Check
+### 1. Pure-Python Format + SHA-256 + Exact Coverage Check
 
 ```bash
 python verify_all_submissions.py
 ```
 
-### 2. Compile & Run Independent C++ Verifier (`verify_cover.cpp`)
+### 2. Compile & Run Standalone C++ Verifier (`verify_cover.cpp`)
 
 ```bash
 python build.py verify_cover
 python verify_all_submissions.py --use-cpp
 ```
 
-Or check a single file directly:
+Or verify any single file directly (zero dependencies, C++14+):
 
 ```bash
+g++ -O3 -std=c++14 verify_cover.cpp -o verify_cover
 ./verify_cover submissions/C_43_14_4_b214.txt 43 14 4 4 --expect-b 214
+```
+
+### 3. Verify SHA-256 Checksums
+
+```bash
+sha256sum -c SHA256SUMS.txt
 ```
 
 ---
 
 ## Solver & Orchestration Overview
 
-- **`cover_vkt.cpp`**: Incremental local-search solver for $C(v, k, t)$ ($v \le 64, k \le 24, t \le 8$) maintaining exact `cov_t`, `owner_xor`, `block_unique_cnt`, $O(1)$ `block_break[b][e]`, single-pass shared `make_w` neighborhood evaluation, `weighted_list` zero-drift weight decay, `MaskHashSet` duplicate-block interception, and RWLS (Record-Weighted Local Search) with 95%-heaviest-of-4 uncovered selection. Verified via 10,000-step `-DDEBUG_VERIFY_EVERY_STEP` brute-force invariant checks across warm-start drop + LNS + weighting + decay.
+- **`verify_cover.cpp`**: Standalone, zero-shared-code verifier for both $C(v, k, t)$ and extended lottery coverings $C(v, k, t, m)$ ($v \le 128$).
+- **`cover_vkt.cpp`**: Incremental local-search solver for $C(v, k, t)$ ($v \le 64, k \le 24, t \le 8$) maintaining exact `cov_t`, `owner_xor`, `block_unique_cnt`, $O(1)$ `block_break[b][e]`, single-pass shared `make_w` neighborhood evaluation, `weighted_list` zero-drift weight decay, `MaskHashSet` duplicate-block interception, and RWLS with 95%-heaviest-of-4 uncovered selection. Verified via 10,000-step `-DDEBUG_VERIFY_EVERY_STEP` brute-force invariant checks across warm-start drop + LNS + weighting + decay.
 - **`cover_vktm.cpp`**: Dual-layer incremental local-search solver for extended/lottery coverings $C(v, k, t, t+1)$.
-- **`verify_cover.cpp`**: Standalone, zero-shared-code verifier for both $C(v, k, t)$ and $C(v, k, t, m)$ ($v \le 128$).
-- **`run_vkt_batch.py`**: 28-core anti-homogenization portfolio runner reconciled against live exports (14 workers diverse 1-block drop via `topk`/`prob` + 14 workers LNS drop 2–3 with guided greedy refill), hard stop-loss & early abort, mandatory independent verification, and automatic `b - 1` cascade shrinking.
-- **`build.py`**: Cross-compiler build helper (supports GCC/MinGW, Clang, Zig).
+- **`run_vkt_batch.py`**: 28-core anti-homogenization portfolio orchestrator (14 workers diverse 1-block drop via `topk`/`prob` + 14 workers LNS drop 2–3 with guided greedy refill), hard stop-loss, mandatory independent verification, and automatic `b - 1` cascade shrinking.
+- **`build.py`**: Cross-compiler build helper (GCC/MinGW, Clang, Zig).
 
 ---
 
 ## License
 
-Source code and newly discovered covering designs in [`submissions/`](submissions/) are released for public verification and submission to the Covering Repository / combinatorial design community.
+Released under the [MIT License](LICENSE) for open verification, citation, and reuse by the combinatorial design community.

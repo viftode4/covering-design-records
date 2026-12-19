@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent format, checksum, and exact-coverage verifier for submissions/*.txt."""
+"""Independent format, checksum, and exact-coverage verifier for submissions/*.txt and verify_cover.cpp."""
 
 from __future__ import annotations
 
@@ -139,7 +139,9 @@ def main() -> int:
     sub_dir = repo_root / "submissions"
     actual_files = {f"submissions/{p.name}" for p in sub_dir.iterdir() if p.is_file()}
     if actual_files != listed_files:
-        raise AssertionError(f"submissions/ mismatch with records.tsv: extra={actual_files - listed_files}, missing={listed_files - actual_files}")
+        raise AssertionError(
+            f"submissions/ mismatch with records.tsv: extra={actual_files - listed_files}, missing={listed_files - actual_files}"
+        )
 
     for row in rows:
         rel = row["file"]
@@ -158,7 +160,19 @@ def main() -> int:
             cpp_verifier=cpp_verifier,
         )
 
-    print(f"\nAll {len(rows)} submission files PASSED strict format, SHA-256, and 100% exact coverage checks.")
+    # Verify all non-submission files listed in SHA256SUMS.txt (e.g., verify_cover.cpp)
+    for rel, expect_sha in sha_map.items():
+        if rel in listed_files:
+            continue
+        fpath = repo_root / rel
+        if not fpath.is_file():
+            raise AssertionError(f"Missing checksummed file: {rel}")
+        digest = hashlib.sha256(fpath.read_bytes()).hexdigest()
+        if digest != expect_sha:
+            raise AssertionError(f"{rel}: sha256 mismatch ({digest} != {expect_sha})")
+        print(f"[PASS] SHA-256 verified | {rel:32s} | sha256={digest[:12]}")
+
+    print(f"\nAll {len(rows)} submission files + SHA256SUMS.txt PASSED strict format, checksum, and 100% exact coverage checks.")
     return 0
 
 
