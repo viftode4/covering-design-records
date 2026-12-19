@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/github/1502940820.svg)](https://doi.org/10.5281/zenodo.25408531)
 
-- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.0.0 Archive**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
+- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.1.0 Archive (14 records, −159 blocks)**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0 Archive**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
 
 Fourteen verified upper-bound improvements (**−159 blocks cumulative**) for combinatorial covering designs $C(v, k, t)$ across $t = 4$ and $t = 5$, benchmarked against the [Covering Repository](https://www.coveringrepository.com/) (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026) and [Cairn Commons](https://cairn-commons.com/problems/covering-designs).
 
