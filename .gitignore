@@ -20,6 +20,7 @@ runs_vkt/
 seeds/
 records/*.txt
 records/intermediate/
+cairn_upload/
 
 # External / third-party archive dumps & local screening caches
 ljcr_coverdata.json
