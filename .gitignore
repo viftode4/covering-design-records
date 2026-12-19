@@ -39,3 +39,5 @@ exclude_*.txt
 Thumbs.db
 *.tmp
 *.log
+!proofs_lower_bounds/**/logs/*.log
+proofs_lower_bounds/*.zip

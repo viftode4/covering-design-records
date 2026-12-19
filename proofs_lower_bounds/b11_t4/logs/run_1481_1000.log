@@ -1,0 +1,11 @@
+=== Exact 64-Bit Integer-Certified b=11, t=4 Prover ===
+Threshold: P/Q = 1481/1000 (1.481000), threads=28, out=G:\no_three__in_line\covering\proofs_lower_bounds\b11_t4\survivors_1481_1000.txt
+[DONE Case3_0134   ] pruned at root! init_cand=203 time=0.000s
+[DONE Case2A_2345  ] init_cand=245 forbid_u4=10 tasks=  10 nodes=     887 pfast=   4 pdual=     582 fb=0 survivors=0 time=0.010s
+[DONE Case2Bi_1246 ] init_cand=241 forbid_u4=10 tasks=  10 nodes=     161 pfast=   1 pdual=     107 fb=0 survivors=0 time=0.004s
+[DONE Case2Bii_1234] init_cand=253 forbid_u4=10 tasks=  10 nodes=     831 pfast=  16 pdual=     523 fb=0 survivors=0 time=0.015s
+[DONE Case1A_1478  ] init_cand=384 forbid_u4=10 tasks=3169 nodes=12967397 pfast=   0 pdual=10441059 fb=0 survivors=0 time=65.135s
+[DONE Case1B_1247  ] init_cand=335 forbid_u4= 9 tasks=1416 nodes=  503537 pfast=  81 pdual=  383108 fb=0 survivors=0 time=2.587s
+[DONE Case1C_1245  ] pruned at root! init_cand=260 time=0.000s
+[DONE Case1D_1234  ] init_cand=248 forbid_u4= 8 tasks=   0 nodes=       0 pfast=   0 pdual=      11 fb=0 survivors=0 time=0.002s
+TOTAL: P/Q=1481/1000 nodes=13472813 pfast=102 pdual=10825390 fb=0 survivors=0 time=67.755s

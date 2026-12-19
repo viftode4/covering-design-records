@@ -13,6 +13,24 @@ Twenty-nine verified upper-bound improvements (**−224 blocks cumulative** agai
 
 ---
 
+## Exact Lower-Bound Proofs & New Exact Covering Numbers (`b = 11, t = 4`)
+
+In addition to upper-bound constructions, [`proofs_lower_bounds/b11_t4/`](proofs_lower_bounds/b11_t4/) provides a **self-contained, 64-bit integer-certified lower-bound proof package** establishing a sharp fractional threshold for 11-block $4$-coverings, strictly beyond both the March 2026 frozen LJCR table and Gippini Requeijo (`arXiv:2610.31696`, October 2026, which resolved 25 cells with $b \le 11$ via $L \le 10$):
+
+- **Sharp Fractional Ceiling (Main Theorem 1)**: No $(v, k, 4)$-covering design with $b = 11$ blocks and $d_1 = C(v-1,k-1,3) \ge 7$, $d_2 = C(v-2,k-2,2) \ge 4$, $d_3 = C(v-3,k-3,1) \ge 2$ can achieve $v/k > 37/25 = 1.48$; equality is uniquely realized (up to $S_{11}$) by the 66-edge $PG(2,2)$-complement hypergraph ($C(37m, 25m, 4) = 11$).
+- **Infinite Exact Families (Main Theorem 2)**: $C(v, k, 4) \ge 12$ for all $k \ge 4$ with $v/k \ge 3/2$; combined with point blow-ups of $C(9,6,4)=12$ and $C(12,8,4)=12$, this proves **$C(9m, 6m, 4) = 12$** and **$C(12m, 8m, 4) = 12$** for every integer $m \ge 1$.
+- **4 Brand-New Exact Covering Numbers** (`gap: 1 -> 0`):
+  - **`C(24, 16, 4) = 12`** (`11 -> 12`, direct pure Schönheim)
+  - **`C(27, 18, 4) = 12`** (`11 -> 12`, direct pure Schönheim)
+  - **`C(34, 23, 4) = 12`** (`11 -> 12`, `1478/1000` MILP exclusion + exact $2^{15}$-graph $b=6,t=3$ parity lemma `C(33,22,3) >= 7`)
+  - **`C(36, 24, 4) = 12`** (`11 -> 12`, direct pure Schönheim)
+- **23 Additional Improved Lower Bounds** (**27 net-new cells total**): 3 direct $t=4$ bounds (`C(30,20,4)`, `C(33,22,4)`, `C(35,23,4)`: `11 -> 12`) + 20 Schönheim upward cascades across $t \in \{5, 6, 7, 8\}$ (up to `C(34,24,8): 51 -> 56`).
+- **Proof Methodology & Independent Verification**:
+  - Dual complement-hypergraph Non-Star Lifting (Lemma 3) + 8-case progressive $S_{11}$ symmetry breaking (`forbid_u4`, Lemma 5) + **pure 64-bit integer weak-duality clause branching** (`P * comp_W(e) > Q * S`, zero floating-point trust, Lemma 6) + exact HiGHS MILP exclusion + brute-force positive-control coverings (`C(37,25,4)=11`, `C(25,17,4)=11`, both verified 100% by `verify_cover.cpp`).
+  - Full paper: [`PROOF_THEOREM_B11_T4.md`](proofs_lower_bounds/b11_t4/PROOF_THEOREM_B11_T4.md) · Exact C++14 prover: [`prove_b11_t4.cpp`](proofs_lower_bounds/b11_t4/prove_b11_t4.cpp) · Independent Python auditor: [`verify_all_proofs.py`](proofs_lower_bounds/b11_t4/verify_all_proofs.py) · 27-cell table: [`results_table.tsv`](proofs_lower_bounds/b11_t4/results_table.tsv) · Checksums: [`proofs_lower_bounds/b11_t4/SHA256SUMS.txt`](proofs_lower_bounds/b11_t4/SHA256SUMS.txt)
+
+---
+
 ## Wave 5 New Records (5 Records / −13 Blocks — Live-Checked 2026-12-20)
 
 | Parameter `C(v,k,t)` | Live Best `b` (2026-12-20) | **New Record `b`** | Improvement | Known Lower Bound | $\binom{v}{t}$ | Previous Holder (Date) | Record File | Cairn Commons Status | SHA-256 (prefix) |
