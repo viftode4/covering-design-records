@@ -1,6 +1,6 @@
 {
-  "title": "Six New Covering Design Upper Bounds C(v, k, t) with Independent Verifier and Solver Suite",
-  "description": "Six verified world-record upper-bound improvements for combinatorial covering designs C(v, k, t) (net -14 blocks against coveringrepository.com live standings verified on 2026-12-19): C(43,14,4) <= 214 (-4), C(35,13,4) <= 121 (-3), C(39,13,4) <= 192 (-3), C(40,13,4) <= 217 (-2), C(40,14,4) <= 149 (-1), and C(41,14,4) <= 159 (-1). Includes canonical 1-based submission files, SHA-256 checksums, a standalone zero-shared-code C++ verifier (verify_cover.cpp), a pure-Python verification suite, and the C++ incremental local-search solver.",
+  "title": "Fourteen New Covering Design Upper Bounds C(v, k, t) (-159 Blocks) with Independent Verifier and Solver Suite",
+  "description": "Fourteen verified upper-bound improvements for combinatorial covering designs C(v, k, t) across t = 4 and t = 5 (-159 blocks cumulative across Waves 1-3). Wave 3 (2026-12-19, -145 blocks): C(29,11,5) <= 484 (-60), C(27,10,5) <= 575 (-32), C(26,12,5) <= 153 (-20), C(28,12,5) <= 236 (-17), C(31,11,5) <= 649 (-5), C(49,15,4) <= 270 (-5), C(31,12,5) <= 426 (-3), and C(32,12,5) <= 540 (-3). Waves 1-2 (-14 blocks, five independently machine-verified on Cairn Commons C-196 to C-200): C(43,14,4) <= 214 (-4), C(35,13,4) <= 121 (-3), C(39,13,4) <= 192 (-3), C(40,13,4) <= 217 (-2), C(40,14,4) <= 149 (-1), and C(41,14,4) <= 159 (-1). Includes canonical 1-based submission files, SHA-256 checksums, a standalone zero-shared-code C++ verifier (verify_cover.cpp), a pure-Python verification suite, and the C++ incremental local-search solver.",
   "upload_type": "dataset",
   "creators": [
     {
