@@ -1,10 +1,10 @@
 # Covering Design Lower-Bound Proof Bundle (`b = 11, t = 4`)
 
-**Self-contained, 64-bit integer-certified proof package** establishing the sharp fractional covering ceiling $37/25$ for 11-block $4$-coverings ($d_{\min} \ge 7$), infinite exact families $C(9m, 6m, 4) = 12$ and $C(12m, 8m, 4) = 12$ ($\forall m \ge 1$), **4 brand-new exact covering numbers**, and **27 net-new lower bounds** strictly beyond LJCR (March 2026) and Gippini Requeijo (`arXiv:2610.31696`, October 2026).
+**Self-contained, 64-bit integer-certified proof package** establishing the sharp fractional covering ceiling $37/25$ for 11-block $4$-coverings ($`d_{\min} \ge 7`$), infinite exact families $C(9m, 6m, 4) = 12$ and $C(12m, 8m, 4) = 12$ ($\forall m \ge 1$), **4 brand-new exact covering numbers**, and **27 net-new lower bounds** strictly beyond LJCR (March 2026) and Gippini Requeijo (`arXiv:2610.31696`, October 2026).
 
 ## Headline Results / 核心结论
 
-* **Exact Fractional Ceiling / 精确分数天花板**: For $b = 11, t = 4, d_{\min} \ge 7$, $\max (v/k) = 37/25 = 1.48$ (uniquely realized by the 66-edge $PG(2,2)$-complement hypergraph).
+* **Exact Fractional Ceiling / 精确分数天花板**: For $`b = 11, t = 4, d_{\min} \ge 7`$, $\max (v/k) = 37/25 = 1.48$ (uniquely realized by the 66-edge $PG(2,2)$-complement hypergraph).
 * **Infinite Exact Families / 无穷精确族**: $C(3n, 2n, 4) \ge 12$ ($\forall n \ge 4$), hence **$C(9m, 6m, 4) = 12$** and **$C(12m, 8m, 4) = 12$** ($\forall m \ge 1$).
 * **4 New Exact Covering Numbers / 4 个全新精确最优覆盖数**:
   * `C(24, 16, 4) = 12` (`11 -> 12`)

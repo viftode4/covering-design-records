@@ -17,7 +17,7 @@ Twenty-nine verified upper-bound improvements (**−224 blocks cumulative** agai
 
 In addition to upper-bound constructions, [`proofs_lower_bounds/b11_t4/`](proofs_lower_bounds/b11_t4/) provides a **self-contained, 64-bit integer-certified lower-bound proof package** establishing a sharp fractional threshold for 11-block $4$-coverings, strictly beyond both the March 2026 frozen LJCR table and Gippini Requeijo (`arXiv:2610.31696`, October 2026, which resolved 25 cells with $b \le 11$ via $L \le 10$):
 
-- **Sharp Fractional Ceiling (Main Theorem 1)**: No $(v, k, 4)$-covering design with $b = 11$ blocks and $d_1 = C(v-1,k-1,3) \ge 7$, $d_2 = C(v-2,k-2,2) \ge 4$, $d_3 = C(v-3,k-3,1) \ge 2$ can achieve $v/k > 37/25 = 1.48$; equality is uniquely realized (up to $S_{11}$) by the 66-edge $PG(2,2)$-complement hypergraph ($C(37m, 25m, 4) = 11$).
+- **Sharp Fractional Ceiling (Main Theorem 1)**: No $(v, k, 4)$-covering design with $b = 11$ blocks and $`d_1 = C(v-1,k-1,3) \ge 7`$, $`d_2 = C(v-2,k-2,2) \ge 4`$, $`d_3 = C(v-3,k-3,1) \ge 2`$ can achieve $v/k > 37/25 = 1.48$; equality is uniquely realized (up to $`S_{11}`$) by the 66-edge $PG(2,2)$-complement hypergraph ($C(37m, 25m, 4) = 11$).
 - **Infinite Exact Families (Main Theorem 2)**: $C(v, k, 4) \ge 12$ for all $k \ge 4$ with $v/k \ge 3/2$; combined with point blow-ups of $C(9,6,4)=12$ and $C(12,8,4)=12$, this proves **$C(9m, 6m, 4) = 12$** and **$C(12m, 8m, 4) = 12$** for every integer $m \ge 1$.
 - **4 Brand-New Exact Covering Numbers** (`gap: 1 -> 0`):
   - **`C(24, 16, 4) = 12`** (`11 -> 12`, direct pure Schönheim)
