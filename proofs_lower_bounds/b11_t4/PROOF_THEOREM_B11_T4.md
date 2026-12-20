@@ -60,9 +60,9 @@ Thus every point $x \in [v]$ lies in at least $4$ of the $6$ blocks, so its miss
 
 By exhaustive inspection of all $`2^{15} = 32{,}768`$ graphs on $[6]$ (independently verified in `verify_all_proofs.py`, Check 2; also immediate from the Tutte–Berge formula), there are exactly $`7{,}945`$ perfect-matching-free graphs and $91$ inclusion-maximal ones, falling into four isomorphism classes:
 1. $`K_3 \sqcup K_3`$ (10 copies): two vertex-disjoint triangles, say on $`\{0,1,2\}`$ and $`\{3,4,5\}`$.
-2. $`K_5 \sqcup K_1`$ (6 copies): LP maximum $7/5 = 1.40$ (certified by $W = (1,1,1,1,1,2)$).
-3. $`K_3 \sqcup \text{Star}`$ (60 copies): triangle $`\{0,1,2\}`$ plus star from $3$ to $`\{4,5\}`$ plus edges touching $3$, LP maximum $7/5 = 1.40$ (certified by $W = (1,1,1,0,2,2)$).
-4. Vertex cover of size 2 ($`K_2 + \overline{K_4}`$, 15 copies): LP maximum $4/3 = 1.333$ (certified by $W = (0,0,1,1,1,1)$).
+2. $`K_5 \sqcup K_1`$ (6 copies): LP maximum $7/5 = 1.40$ (certified by $`W = (1,1,1,1,1,2)`$).
+3. $`K_3 \sqcup \text{Star}`$ (60 copies): triangle $`\{0,1,2\}`$ plus star from $3$ to $`\{4,5\}`$ plus edges touching $3$, LP maximum $7/5 = 1.40$ (certified by $`W = (1,1,1,0,2,2)`$).
+4. Vertex cover of size 2 ($`K_2 + \overline{K_4}`$, 15 copies): LP maximum $4/3 = 1.333$ (certified by $`W = (0,0,1,1,1,1)`$).
 
 For the three classes with $\mathrm{LP} \le 7/5$, we immediately get $v \le \frac{7}{5}k < \frac{3}{2}k = 6a + 3$. It remains only to exclude $`G = K_3 \sqcup K_3`$. For each $E \subseteq [6]$, let $`m_E \ge 0`$ be the integer multiplicity of points with missed set $E$. Let $`v_1 = m_{01} + m_{02} + m_{12}`$, $`v_2 = m_{34} + m_{35} + m_{45}`$, $`s_1 = m_0 + m_1 + m_2`$, $`s_2 = m_3 + m_4 + m_5`$, and $`z = m_\emptyset`$, so $`v = v_1 + v_2 + s_1 + s_2 + z`$. Summing the three block capacity inequalities $`|B_i| \le k`$ over $`i \in \{0,1,2\}`$ and over $`i \in \{3,4,5\}`$ gives:
 
@@ -87,7 +87,7 @@ a contradiction. (Also directly verified by exact HiGHS integer programming over
 > Suppose $v > k \ge t \ge 1$ and $b \ge 1$, with proven subproblem lower bounds $`C(v-r, k-r, t-r) \ge d_r`$ for $r = 1, \dots, t$ (where $`d_t = 1`$). Then $C(v, k, t) \le b$ implies the existence of a hypergraph $`\mathcal{H} \subseteq \{E \subseteq [b] : 2 \le |E| \le b - d_1\}`$ satisfying:
 >
 > $$
-> \forall r \in \{1, \dots, t\}, \quad \forall E_1, \dots, E_r \in \mathcal{H}: \qquad \left|\bigcup_{j=1}^r E_j\right| \le b - d_r \qquad \text{(NSL)}
+> \forall r \in \lbrace 1, \dots, t\rbrace, \quad \forall E_1, \dots, E_r \in \mathcal{H}: \qquad \left|\bigcup_{j=1}^r E_j\right| \le b - d_r \qquad \text{(NSL)}
 > $$
 >
 > together with non-negative integers $`m_E \in \mathbb{Z}_{\ge 0}`$ for $`E \in \mathcal{H} \cup \{\{i\} : i \in [b]\} \cup \{\emptyset\}`$ such that:
@@ -112,7 +112,7 @@ For our target regime **$b = 11, t = 4$** with $`d_1 = 7, d_2 = 4, d_3 = 2, d_4 
 For any hypergraph $\mathcal{H}$ on $[11]$ (with singletons and $\emptyset$ always permitted), define its fractional covering ratio
 
 $$
-\mathrm{LP}(\mathcal{H}) = \max \left\{ \sum_{E} x_E : x_E \ge 0,\; \sum_{E :\, i \notin E} x_E \le 1 \;\; (\forall i \in [11]) \right\}.
+\mathrm{LP}(\mathcal{H}) = \max \left\lbrace \sum_{E} x_E : x_E \ge 0,\; \sum_{E :\, i \notin E} x_E \le 1 \;\; (\forall i \in [11]) \right\rbrace.
 $$
 
 Clearly any integer solution to (IP) satisfies $v / k \le \mathrm{LP}(\mathcal{H})$.
@@ -122,7 +122,7 @@ Clearly any integer solution to (IP) satisfies $v / k \le \mathrm{LP}(\mathcal{H
 > Let $`W = (W_0, \dots, W_{10}) \in \mathbb{Z}_{\ge 0}^{11}`$ be any non-negative integer vector with $`S = \sum_{i=0}^{10} W_i > 0`$. Define the complement weight $`\mathrm{comp}_W(E) = \sum_{i \notin E} W_i`$. Then:
 >
 > $$
-> \mathrm{LP}(\mathcal{H}) \le \frac{S}{\min_{E \in \mathcal{H} \cup \text{sing} \cup \{\emptyset\}} \mathrm{comp}_W(E)}.
+> \mathrm{LP}(\mathcal{H}) \le \frac{S}{\min_{E \in \mathcal{H} \cup \text{sing} \cup \lbrace\emptyset\rbrace} \mathrm{comp}_W(E)}.
 > $$
 >
 > In particular, for any valid hypergraph $\mathcal{H}$ on $[11]$ with $|E| \le 4$:
@@ -148,21 +148,21 @@ Let $`m_{\min} = \min \{ |A \cap B| : A, B \in \mathcal{H}_4,\, A \neq B \}`$. B
 * **Case 3 ($`m_{\min} = 3`$):** WLOG $`E_1 = \{0,1,2,3\}`$, $`E_2 = \{0,1,2,4\}`$. Since $`\bigcap \mathcal{H}_4 = \emptyset`$, some $`E_3 \in \mathcal{H}_4`$ misses one of $`\{0,1,2\}`$ (WLOG $2$); $`|E_3 \cap E_1| = |E_3 \cap E_2| = 3`$ uniquely forces $`E_3 = \{0,1,3,4\}`$. All 4-sets pairwise satisfy $|A \cap B| \ge 3$.
 * **Case 2 ($`m_{\min} = 2`$):** WLOG $`E_1 = \{0,1,2,3\}`$, $`E_2 = \{0,1,4,5\}`$, and every two 4-sets intersect in $\ge 2$ vertices. Since $`\bigcap \mathcal{H}_4 = \emptyset`$, WLOG some $`E_3 \in \mathcal{H}_4`$ misses $0$.
   * **Case 2A ($`1 \notin E_3`$):** $`|E_3 \cap \{2,3\}| \ge 2`$ and $`|E_3 \cap \{4,5\}| \ge 2`$ uniquely force $`E_3 = \{2,3,4,5\}`$.
-  * **Case 2Bi ($`1 \in E_3`$, type $(1,1)$):** $`E_3 = \{1,2,4,6\}`$.
-  * **Case 2Bii ($`1 \in E_3`$, type $(2,1)$):** $`E_3 = \{1,2,3,4\}`$.
+  * **Case 2Bi ($`1 \in E_3`$, type $`(1,1)`$):** $`E_3 = \{1,2,4,6\}`$.
+  * **Case 2Bii ($`1 \in E_3`$, type $`(2,1)`$):** $`E_3 = \{1,2,3,4\}`$.
 * **Case 1 ($`m_{\min} = 1`$):** WLOG $`E_1 = \{0,1,2,3\}`$, $`E_2 = \{0,4,5,6\}`$. Since $`\bigcap \mathcal{H}_4 = \emptyset`$, there exists $`E_3 \in \mathcal{H}_4`$ with $`0 \notin E_3`$, hitting $`\{1,2,3\}`$ in $a \ge 1$ vertices and $`\{4,5,6\}`$ in $b \ge 1$ vertices ($a+b \le 4$). Up to $`\{1,2,3\} \leftrightarrow \{4,5,6\}`$ and internal permutations, the four exhaustive $(a,b)$ types are:
-  * **Case 1A ($(1,1)$):** $`E_3 = \{1,4,7,8\}`$. Observe that for any triple of 4-sets $(A, B, C)$ with pairwise intersections $\ge 1$, inclusion–exclusion gives $|A \cup B \cup C| = 12 - (|A\cap B| + |A\cap C| + |B\cap C|) + |A\cap B\cap C|$. Thus $A \cap B \cap C = \emptyset$ and $|A \cup B \cup C| = 9$ hold **if and only if** $(|A\cap B|, |A\cap C|, |B\cap C|) = (1,1,1)$, which is **uniquely isomorphic to Case 1A**.
-  * **Case 1B ($(2,1)$):** $`E_3 = \{1,2,4,7\}`$. Once all surviving families containing a Case 1A triple are enumerated in Case 1A, Case 1B may **soundly forbid all Case 1A triples** ($A \cap B \cap C = \emptyset,\, |A\cup B\cup C| = 9$). Similarly, $A \cap B \cap C = \emptyset$ and $|A \cup B \cup C| = 8$ hold **if and only if** $`\{|A\cap B|, |A\cap C|, |B\cap C|\} = \{1,1,2\}`$, which is **uniquely isomorphic to Case 1B**.
-  * **Case 1C ($(2,2)$) & Case 1D ($(3,1)$):** $`E_3 = \{1,2,4,5\}`$ and $`E_3 = \{1,2,3,4\}`$, both **soundly forbidding all Case 1A and Case 1B triples** ($A \cap B \cap C = \emptyset,\, |A\cup B\cup C| \ge 8$). $\square$
+  * **Case 1A (type $`(1,1)`$):** $`E_3 = \{1,4,7,8\}`$. Observe that for any triple of 4-sets $(A, B, C)$ with pairwise intersections $\ge 1$, inclusion–exclusion gives $|A \cup B \cup C| = 12 - (|A\cap B| + |A\cap C| + |B\cap C|) + |A\cap B\cap C|$. Thus $A \cap B \cap C = \emptyset$ and $|A \cup B \cup C| = 9$ hold **if and only if** $(|A\cap B|, |A\cap C|, |B\cap C|) = (1,1,1)$, which is **uniquely isomorphic to Case 1A**.
+  * **Case 1B (type $`(2,1)`$):** $`E_3 = \{1,2,4,7\}`$. Once all surviving families containing a Case 1A triple are enumerated in Case 1A, Case 1B may **soundly forbid all Case 1A triples** ($A \cap B \cap C = \emptyset,\, |A\cup B\cup C| = 9$). Similarly, $A \cap B \cap C = \emptyset$ and $|A \cup B \cup C| = 8$ hold **if and only if** $`\{|A\cap B|, |A\cap C|, |B\cap C|\} = \{1,1,2\}`$, which is **uniquely isomorphic to Case 1B**.
+  * **Case 1C (type $`(2,2)`$) & Case 1D (type $`(3,1)`$):** $`E_3 = \{1,2,4,5\}`$ and $`E_3 = \{1,2,3,4\}`$, both **soundly forbidding all Case 1A and Case 1B triples** ($A \cap B \cap C = \emptyset,\, |A\cup B\cup C| \ge 8$). $\square$
 
-*(Remark: Once Case 1A and Case 1B triples are forbidden, Cases 1C and 1D even admit an elementary 6-line hand proof of $\mathrm{LP} \le 25/17 \approx 1.4706 < 1.478$: every 4-set missing $0$ must lie in $`\{1..6\}`$, every edge has $\le 2$ vertices in $`\{7,8,9,10\}`$ by (r=3), and the 2-subsets of $`\{7,8,9,10\}`$ appearing in edges are pairwise intersecting by (r=4), hence either a star—certified by $W=(0,2,2,2,2,2,2,2,4,4,4)$ giving $26/18=13/9$—or a triangle—certified by $W=(0,2,2,2,2,2,2,3,3,3,4)$ giving $25/17$. Our C++ solver independently confirms 0 survivors in Cases 1C/1D in 0.002s.)*
+> **Remark.** Once Case 1A and Case 1B triples are forbidden, Cases 1C and 1D even admit an elementary 6-line hand proof of $`\mathrm{LP} \le 25/17 \approx 1.4706 < 1.478`$: every 4-set missing $0$ must lie in $`\{1..6\}`$, every edge has $\le 2$ vertices in $`\{7,8,9,10\}`$ by (r=3), and the 2-subsets of $`\{7,8,9,10\}`$ appearing in edges are pairwise intersecting by (r=4), hence either a star—certified by $`W=(0,2,2,2,2,2,2,2,4,4,4)`$ giving $`26/18=13/9`$—or a triangle—certified by $`W=(0,2,2,2,2,2,2,3,3,3,4)`$ giving $`25/17`$. Our C++ solver independently confirms 0 survivors in Cases 1C/1D in 0.002s.
 
 ### Lemma 6 (Soundness of Exact 64-Bit Integer Weak-Duality Clause Branching)
 
 > Fix a rational threshold $P / Q > 10/7$ with $`P, Q \in \mathbb{Z}_{>0}`$. At any search node $(\text{chosen}, \text{cand})$, suppose $`W \in \mathbb{Z}_{\ge 0}^{11}`$ with $`S = \sum_{i=0}^{10} W_i > 0`$ satisfies:
 >
 > $$
-> \forall e \in \text{chosen} \cup \{\{i\} : i \in [11]\} \cup \{\emptyset\}: \qquad P \cdot \mathrm{comp}_W(e) > Q \cdot S.
+> \forall e \in \text{chosen} \cup \lbrace\lbrace i\rbrace : i \in [11]\rbrace \cup \lbrace\emptyset\rbrace: \qquad P \cdot \mathrm{comp}_W(e) > Q \cdot S.
 > $$
 >
 > Define the candidate hitting-set clause $`V(W) = \{ v \in \text{cand} : P \cdot \mathrm{comp}_W(v) \le Q \cdot S \}`$. Then every valid hypergraph $\mathcal{H}$ with $\text{chosen} \subseteq \mathcal{H} \subseteq \text{chosen} \cup \text{cand}$ and $\mathrm{LP}(\mathcal{H}) \ge P / Q$ satisfies $\mathcal{H} \cap V(W) \neq \emptyset$.
@@ -188,7 +188,7 @@ Executing `prove_b11_t4.cpp` on 28 CPU threads produces two exact 64-bit integer
    * `Case3`, `Case2Bii`, `Case1A` (16,996,850 nodes), `Case1B` (797,017 nodes), `Case1C`, `Case1D` all terminate with **0 survivors**; only `Case2A` (10) and `Case2Bi` (1) produce survivors (`survivors_1478_1000.txt`), which deduplicate to **10 isomorphic copies of a single 66-edge maximal hypergraph $`\mathcal{H}^*`$** consisting of the 7 four-subsets forming the complement of the Fano plane $PG(2,2)$ on 7 blocks plus 32 triples and 27 pairs.
    * For every copy of $`\mathcal{H}^*`$, Lemma 4.2 certifies $`\mathrm{LP}(\mathcal{H}^*) \le 37/25 = 1.48`$ via exact integer dual $`W \in \{3, 4\}^{11}`$.
    * **Positive Control:** Solving (IP) on $`\mathcal{H}^*`$ at $k = 25$ and $k = 17$ explicitly constructs valid 11-block coverings for **`C(37, 25, 4) = 11`** (`positive_control_C_37_25_4_b11.txt`, 100% brute-force verified across all $`\binom{37}{4} = 66{,}045`$ four-subsets) and **`C(25, 17, 4) = 11`** (`positive_control_C_25_17_4_b11.txt`, 100% verified across all $`\binom{25}{4} = 12{,}650`$ four-subsets).
-   * **Negative Control / Exact Integer Exclusion:** Every copy of $`\mathcal{H}^*`$ decomposes with **zero cross-edges** between the 7-block Fano support $U$ and the 4 outside blocks $`V_{\text{out}} = [11] \setminus U`$ (28 triples and 21 pairs lie entirely inside $U$; 4 triples and 6 pairs lie entirely inside $`V_{\text{out}}`$). Letting $`A = \sum_{\emptyset \neq E \subseteq U} m_E`$, $`B = \sum_{\emptyset \neq E \subseteq V_{\text{out}}} m_E`$, and $`Z = m_\emptyset`$ ($v = A + B + Z$), summing $|B_i| \le k$ over $U$ and over $`V_{\text{out}}`$ yields the two exact integer inequalities $3A + 7B + 7Z \le 7k$ and $4A + B + 4Z \le 4k$. These immediately certify (zero MILP solver needed, independently confirmed by HiGHS on all 10 distinct survivors of `1478/1000`):
+   * **Negative Control / Exact Integer Exclusion:** Every copy of $`\mathcal{H}^*`$ decomposes with **zero cross-edges** between the 7-block Fano support $U$ and the 4 outside blocks $`V_{\text{out}} = [11] \setminus U`$ (28 triples and 21 pairs lie entirely inside $U$; 4 triples and 6 pairs lie entirely inside $`V_{\text{out}}`$). Letting $`A = \sum_{\emptyset \neq E \subseteq U} m_E`$, $`B = \sum_{\emptyset \neq E \subseteq V_{\text{out}}} m_E`$, and $`Z = m_\emptyset`$ ($v = A + B + Z$), summing $`|B_i| \le k`$ over $U$ and over $`V_{\text{out}}`$ yields the two exact integer inequalities $3A + 7B + 7Z \le 7k$ and $4A + B + 4Z \le 4k$. These immediately certify (zero MILP solver needed, independently confirmed by HiGHS on all 10 distinct survivors of `1478/1000`):
      * $k = 16 \implies v \le \lfloor 37 \cdot 16 / 25 \rfloor = 23 < 24$
      * $k = 18 \implies v \le \lfloor 37 \cdot 18 / 25 \rfloor = 26 < 27$
      * $k = 20 \implies v \le \lfloor 37 \cdot 20 / 25 \rfloor = 29 < 30$
