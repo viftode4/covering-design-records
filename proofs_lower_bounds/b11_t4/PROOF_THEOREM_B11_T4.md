@@ -11,7 +11,7 @@
 
 Let $C(v, k, t)$ denote the covering number—the minimum number of $k$-subsets (blocks) of a $v$-element ground set such that every $t$-subset is contained in at least one block. We prove a sharp structural and fractional threshold theorem for 11-block $4$-coverings: **no $(v, k, 4)$-covering design with $b = 11$ blocks and minimum point degree $`d_{\min} = C(v-1, k-1, 3) \ge 7`$ can achieve ratio $v / k > 37/25 = 1.48$**. Moreover, the ceiling $37/25$ is **exact and uniquely realized** (up to $`S_{11}`$ block relabeling) by a single 66-edge $PG(2,2)$-complement hypergraph, which attains $C(37m, 25m, 4) = 11$ for all $m \ge 1$.
 
-Our proof is **100% self-contained from first principles** (requiring zero external covering-number citations beyond elementary Schönheim counting and a self-verified parity lemma over all $`2^{15} = 32{,}768`$ graphs on 6 vertices), and every pruning and branching step in the exhaustive C++ search is certified by **exact 64-bit integer arithmetic** (zero floating-point trust). As immediate consequences—strictly beyond both the frozen March 2026 La Jolla Covering Repository (LJCR) and the October 2026 results of Gippini Requeijo (`arXiv:2610.31696`, which settled 25 entries with $b \le 10$)—we establish:
+Our proof is **100% self-contained from first principles** (requiring zero external covering-number citations beyond elementary Schönheim counting and a self-verified parity lemma over all $`2^{15} = 32{,}768`$ graphs on 6 vertices), and every pruning and branching step in the exhaustive C++ search is certified by **exact 64-bit integer arithmetic** (zero floating-point trust). As immediate consequences—strictly beyond both the frozen March 2026 La Jolla Covering Repository (LJCR) and the October 2026 results of Gippini Requeijo (`arXiv:2610.31696`, which settled 25 entries by refuting $L \le 10$ blocks, giving exact covering numbers $\le 11$)—we establish:
 
 1. **Infinite Exact Families:** $C(v, k, 4) \ge 12$ for every $k \ge 4$ with $v/k \ge 3/2$; in particular, $C(3n, 2n, 4) \ge 12$ for all $n \ge 4$, and **$C(9m, 6m, 4) = 12$** and **$C(12m, 8m, 4) = 12$** for every integer $m \ge 1$.
 2. **Four New Exact Covering Numbers** (`gap = 1 -> 0`):
@@ -26,7 +26,7 @@ $$
 
 ## 1. Definitions and Elementary Preliminaries
 
-Let $[b] = \{0, 1, \dots, b-1\}$. A $(v, k, t)$-covering design with $b$ blocks is a family of blocks $`B_0, B_1, \dots, B_{b-1} \subseteq [v]`$, each of size $`|B_i| \le k`$, such that every $t$-subset of $[v]$ is contained in at least one $`B_i`$. The elementary Schönheim bound $L(v, k, t)$ is defined recursively by $L(v, k, 0) = 1$ and
+Let $`[b] = \{0, 1, \dots, b-1\}`$. A $(v, k, t)$-covering design with $b$ blocks is a family of blocks $`B_0, B_1, \dots, B_{b-1} \subseteq [v]`$, each of size $`|B_i| \le k`$, such that every $t$-subset of $[v]$ is contained in at least one $`B_i`$. The elementary Schönheim bound $L(v, k, t)$ is defined recursively by $L(v, k, 0) = 1$ and
 
 $$
 L(v, k, t) = \left\lceil \frac{v}{k}\, L(v-1, k-1, t-1) \right\rceil \le C(v, k, t).
@@ -97,7 +97,7 @@ a contradiction. (Also directly verified by exact HiGHS integer programming over
 > $$
 
 **Proof.**
-Given a $b$-block $(v, k, t)$-covering $`\{B_i\}_{i \in [b]}`$, map each point $x \in [v]$ to its missed-block set $`E_x = \{i \in [b] : x \notin B_i\}`$. Let $`m_E = |\{x \in [v] : E_x = E\}|`$ and $`\mathcal{H} = \{E : |E| \ge 2,\, m_E > 0\}`$. Fix any $`r \in \{1, \dots, t\}`$ and any $`E_1, \dots, E_r \in \mathcal{H}`$. First suppose $`E_1, \dots, E_r`$ are pairwise distinct: since $`m_{E_j} \ge 1`$ for each $j$, there exist $r$ distinct points $`x_1, \dots, x_r \in [v]`$ with $`E_{x_j} = E_j`$. (If some $`E_j`$ repeats in the tuple, its union equals the union of $r' < r$ distinct elements of $\mathcal{H}$, which is bounded by $`b - d_{r'} \le b - d_r`$ because $`d_1 \ge d_2 \ge \dots \ge d_t = 1`$.) For distinct points $`x_1, \dots, x_r`$, let $`R = [b] \setminus \bigcup_{j=1}^r E_{x_j}`$ be the set of blocks containing all of $`x_1, \dots, x_r`$. Restricting $`\{B_i \setminus \{x_1, \dots, x_r\} : i \in R\}`$ to $`[v] \setminus \{x_1, \dots, x_r\}`$ must cover every $(t-r)$-subset of $`[v] \setminus \{x_1, \dots, x_r\}`$ using $|R|$ blocks of size $\le k - r$. Hence $|R| \ge C(v-r, k-r, t-r) \ge d_r$, yielding $`|\bigcup_{j=1}^r E_j| = b - |R| \le b - d_r`$. Finally, $`|B_i| = \sum_{E :\, i \notin E} m_E \le k`$ and $`\sum_E m_E = v`$. $\square$
+Given a $b$-block $(v, k, t)$-covering $`\{B_i\}_{i \in [b]}`$, map each point $x \in [v]$ to its missed-block set $`E_x = \{i \in [b] : x \notin B_i\}`$. Let $`m_E = |\{x \in [v] : E_x = E\}|`$ and $`\mathcal{H} = \{E : |E| \ge 2,\, m_E > 0\}`$. Fix any $`r \in \{1, \dots, t\}`$ and any $`E_1, \dots, E_r \in \mathcal{H}`$. First suppose $`E_1, \dots, E_r`$ are pairwise distinct: since $`m_{E_j} \ge 1`$ for each $j$, there exist $r$ distinct points $`x_1, \dots, x_r \in [v]`$ with $`E_{x_j} = E_j`$. (If some $`E_j`$ repeats in the tuple, its union equals the union of $r' < r$ distinct elements of $\mathcal{H}$, which is bounded by $`b - d_{r'} \le b - d_r`$ because $`d_1 \ge d_2 \ge \dots \ge d_t = 1`$.) For distinct points $`x_1, \dots, x_r`$, let $`R = [b] \setminus \bigcup_{j=1}^r E_{x_j}`$ be the set of blocks containing all of $`x_1, \dots, x_r`$. Restricting $`\{B_i \setminus \{x_1, \dots, x_r\} : i \in R\}`$ to $`[v] \setminus \{x_1, \dots, x_r\}`$ must cover every $(t-r)$-subset of $`[v] \setminus \{x_1, \dots, x_r\}`$ using $|R|$ blocks of size $\le k - r$. Hence $`|R| \ge C(v-r, k-r, t-r) \ge d_r`$, yielding $`|\bigcup_{j=1}^r E_j| = b - |R| \le b - d_r`$. Finally, $`|B_i| = \sum_{E :\, i \notin E} m_E \le k`$ and $`\sum_E m_E = v`$. $\square$
 
 For our target regime **$b = 11, t = 4$** with $`d_1 = 7, d_2 = 4, d_3 = 2, d_4 = 1`$, condition (NSL) specializes to:
 * **(r=1)** $|E| \le 4$ (universe of $\binom{11}{4} + \binom{11}{3} + \binom{11}{2} = 330 + 165 + 55 = 550$ edges),
@@ -188,13 +188,13 @@ Executing `prove_b11_t4.cpp` on 28 CPU threads produces two exact 64-bit integer
    * `Case3`, `Case2Bii`, `Case1A` (16,996,850 nodes), `Case1B` (797,017 nodes), `Case1C`, `Case1D` all terminate with **0 survivors**; only `Case2A` (10) and `Case2Bi` (1) produce survivors (`survivors_1478_1000.txt`), which deduplicate to **10 isomorphic copies of a single 66-edge maximal hypergraph $`\mathcal{H}^*`$** consisting of the 7 four-subsets forming the complement of the Fano plane $PG(2,2)$ on 7 blocks plus 32 triples and 27 pairs.
    * For every copy of $`\mathcal{H}^*`$, Lemma 4.2 certifies $`\mathrm{LP}(\mathcal{H}^*) \le 37/25 = 1.48`$ via exact integer dual $`W \in \{3, 4\}^{11}`$.
    * **Positive Control:** Solving (IP) on $`\mathcal{H}^*`$ at $k = 25$ and $k = 17$ explicitly constructs valid 11-block coverings for **`C(37, 25, 4) = 11`** (`positive_control_C_37_25_4_b11.txt`, 100% brute-force verified across all $`\binom{37}{4} = 66{,}045`$ four-subsets) and **`C(25, 17, 4) = 11`** (`positive_control_C_25_17_4_b11.txt`, 100% verified across all $`\binom{25}{4} = 12{,}650`$ four-subsets).
-   * **Negative Control / Exact Integer Exclusion:** Solving (IP) with HiGHS on all 10 distinct survivors of `1478/1000` yields the exact integer upper bounds:
-     * $k = 16 \implies v \le 23 < 24$
-     * $k = 18 \implies v \le 26 < 27$
-     * $k = 20 \implies v \le 29 < 30$
-     * $k = 22 \implies v \le 32 < 33$
-     * $k = 23 \implies v \le 33 < 34$ (and $< 35$)
-     * $k = 24 \implies v \le 35 < 36$
+   * **Negative Control / Exact Integer Exclusion:** Every copy of $`\mathcal{H}^*`$ decomposes with **zero cross-edges** between the 7-block Fano support $U$ and the 4 outside blocks $`V_{\text{out}} = [11] \setminus U`$ (28 triples and 21 pairs lie entirely inside $U$; 4 triples and 6 pairs lie entirely inside $`V_{\text{out}}`$). Letting $`A = \sum_{\emptyset \neq E \subseteq U} m_E`$, $`B = \sum_{\emptyset \neq E \subseteq V_{\text{out}}} m_E`$, and $`Z = m_\emptyset`$ ($v = A + B + Z$), summing $|B_i| \le k$ over $U$ and over $`V_{\text{out}}`$ yields the two exact integer inequalities $3A + 7B + 7Z \le 7k$ and $4A + B + 4Z \le 4k$. These immediately certify (zero MILP solver needed, independently confirmed by HiGHS on all 10 distinct survivors of `1478/1000`):
+     * $k = 16 \implies v \le \lfloor 37 \cdot 16 / 25 \rfloor = 23 < 24$
+     * $k = 18 \implies v \le \lfloor 37 \cdot 18 / 25 \rfloor = 26 < 27$
+     * $k = 20 \implies v \le \lfloor 37 \cdot 20 / 25 \rfloor = 29 < 30$
+     * $k = 22 \implies v \le \lfloor 37 \cdot 22 / 25 \rfloor = 32 < 33$
+     * $k = 23 \implies v \le 33 < 34$ (and $< 35$): if $v = A + B + Z \ge 34$, then $3v + 4(B + Z) \le 161 \implies B + Z \le \lfloor 59/4 \rfloor = 14$ and $v + 3(A + Z) \le 92 \implies A + Z \le \lfloor 58/3 \rfloor = 19$, giving $v \le (A+Z) + (B+Z) \le 33 < 34$, contradiction!
+     * $k = 24 \implies v \le \lfloor 37 \cdot 24 / 25 \rfloor = 35 < 36$
 
 ### Main Theorem 1 (Sharp Fractional Phase Transition)
 

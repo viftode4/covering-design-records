@@ -11,7 +11,7 @@
   * `C(27, 18, 4) = 12` (`11 -> 12`)
   * `C(34, 23, 4) = 12` (`11 -> 12`)
   * `C(36, 24, 4) = 12` (`11 -> 12`)
-* **23 Additional New Lower Bounds / 23 个新增下界刷新**: 3 direct (`C(30,20,4)`, `C(33,22,4)`, `C(35,23,4)` all `11 -> 12`) + 20 Schönheim upward cascades across $t \in \{5,6,7,8\}$ (up to `C(34,24,8): 51 -> 56 (+5)`).
+* **23 Additional New Lower Bounds / 23 个新增下界刷新**: 3 direct (`C(30,20,4)`, `C(33,22,4)`, `C(35,23,4)` all `11 -> 12`) + 20 Schönheim upward cascades across $`t \in \{5,6,7,8\}`$ (up to `C(34,24,8): 51 -> 56 (+5)`).
 
 ## Files in This Bundle
 

@@ -24,9 +24,9 @@ In addition to upper-bound constructions, [`proofs_lower_bounds/b11_t4/`](proofs
   - **`C(27, 18, 4) = 12`** (`11 -> 12`, direct pure Schönheim)
   - **`C(34, 23, 4) = 12`** (`11 -> 12`, `1478/1000` MILP exclusion + exact $2^{15}$-graph $b=6,t=3$ parity lemma `C(33,22,3) >= 7`)
   - **`C(36, 24, 4) = 12`** (`11 -> 12`, direct pure Schönheim)
-- **23 Additional Improved Lower Bounds** (**27 net-new cells total**): 3 direct $t=4$ bounds (`C(30,20,4)`, `C(33,22,4)`, `C(35,23,4)`: `11 -> 12`) + 20 Schönheim upward cascades across $t \in \{5, 6, 7, 8\}$ (up to `C(34,24,8): 51 -> 56`).
+- **23 Additional Improved Lower Bounds** (**27 net-new cells total**): 3 direct $t=4$ bounds (`C(30,20,4)`, `C(33,22,4)`, `C(35,23,4)`: `11 -> 12`) + 20 Schönheim upward cascades across $`t \in \{5, 6, 7, 8\}`$ (up to `C(34,24,8): 51 -> 56`).
 - **Proof Methodology & Independent Verification**:
-  - Dual complement-hypergraph Non-Star Lifting (Lemma 3) + 8-case progressive $S_{11}$ symmetry breaking (`forbid_u4`, Lemma 5) + **pure 64-bit integer weak-duality clause branching** (`P * comp_W(e) > Q * S`, zero floating-point trust, Lemma 6) + exact HiGHS MILP exclusion + brute-force positive-control coverings (`C(37,25,4)=11`, `C(25,17,4)=11`, both verified 100% by `verify_cover.cpp`).
+  - Dual complement-hypergraph Non-Star Lifting (Lemma 3) + 8-case progressive $`S_{11}`$ symmetry breaking (`forbid_u4`, Lemma 5) + **pure 64-bit integer weak-duality clause branching** (`P * comp_W(e) > Q * S`, zero floating-point trust, Lemma 6) + exact integer & HiGHS MILP exclusion + brute-force positive-control coverings (`C(37,25,4)=11`, `C(25,17,4)=11`, both verified 100% by `verify_cover.cpp`).
   - Full paper: [`PROOF_THEOREM_B11_T4.md`](proofs_lower_bounds/b11_t4/PROOF_THEOREM_B11_T4.md) · Exact C++14 prover: [`prove_b11_t4.cpp`](proofs_lower_bounds/b11_t4/prove_b11_t4.cpp) · Independent Python auditor: [`verify_all_proofs.py`](proofs_lower_bounds/b11_t4/verify_all_proofs.py) · 27-cell table: [`results_table.tsv`](proofs_lower_bounds/b11_t4/results_table.tsv) · Checksums: [`proofs_lower_bounds/b11_t4/SHA256SUMS.txt`](proofs_lower_bounds/b11_t4/SHA256SUMS.txt) · Permanent Zenodo DOI (`v1.4.0`): [10.5281/zenodo.25430379](https://doi.org/10.5281/zenodo.25430379) · Cairn Commons claim: [`C-205`](https://cairn-commons.com/claims/C-205)
 
 ---
