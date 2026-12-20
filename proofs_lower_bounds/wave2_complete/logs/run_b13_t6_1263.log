@@ -1,0 +1,214 @@
+=== Exact 64-Bit Integer-Certified b=13, t=6 Orbit-Split Prover (24-Thread) ===
+Threshold: P/Q = 1263 / 1000 = 1.263000
+  [TASK Case2B              ] cand=133 jobs=   0 | nodes=        1 pfast=      0 pdual=        1 fb=    0 surv=  0 | 0.001s
+  [TASK Case2A              ] cand=125 jobs=   0 | nodes=        1 pfast=      0 pdual=        1 fb=    0 surv=  0 | 0.001s
+  [TASK 2D_hub67            ] cand=251 jobs=   0 | nodes=        1 pfast=      0 pdual=        1 fb=    0 surv=  0 | 0.001s
+  [TASK 2K3_no12            ] cand=187 jobs=1435 | nodes=   183819 pfast=     63 pdual=   114857 fb=    0 surv=  0 | 0.886s
+  [TASK 2K3_01_no2R         ] cand=177 jobs=   0 | nodes=        1 pfast=      0 pdual=        1 fb=    0 surv=  0 | 0.001s
+    [PROG 2K3_01_0_67     ] 3200/4032 jobs | nodes=770298 fb=0 surv=0 | 4.6s
+    [PROG 2K3_01_0_67     ] 3600/4032 jobs | nodes=1063530 fb=0 surv=0 | 6.1s
+    [PROG 2K3_01_0_67     ] 4000/4032 jobs | nodes=1204305 fb=0 surv=0 | 6.8s
+    [PROG 2K3_01_0_67     ] 4032/4032 jobs | nodes=1222234 fb=0 surv=0 | 7.3s
+  [TASK 2K3_01_0_67         ] cand=195 jobs=4032 | nodes=  1222234 pfast=    212 pdual=   830116 fb=    0 surv=  0 | 7.325s
+  [TASK 2K3_01_3_67         ] cand=171 jobs= 808 | nodes=   171009 pfast=    131 pdual=   116214 fb=    0 surv=  0 | 1.191s
+  [TASK 2K3_03_no2R         ] cand=170 jobs=   0 | nodes=        1 pfast=      0 pdual=        1 fb=    0 surv=  0 | 0.001s
+  [TASK 2K3_03_0_67         ] cand=192 jobs=2407 | nodes=   509681 pfast=    217 pdual=   343327 fb=    0 surv=  0 | 3.220s
+  [TASK 2K3_03_1_67         ] cand=164 jobs= 494 | nodes=    35060 pfast=     51 pdual=    23364 fb=    0 surv=  0 | 0.452s
+    [PROG 3DA_01          ] 1138/1138 jobs | nodes=525764 fb=0 surv=0 | 4.0s
+  [TASK 3DA_01              ] cand=246 jobs=1138 | nodes=   525764 pfast=      0 pdual=   404461 fb=    0 surv=  0 | 4.017s
+  [TASK 3DA_02              ] INFEASIBLE AT INIT | 0.000s
+    [PROG 3DA_03          ] 400/26403 jobs | nodes=730939 fb=0 surv=0 | 9.2s
+    [PROG 3DA_03          ] 800/26403 jobs | nodes=1059748 fb=0 surv=0 | 11.1s
+    [PROG 3DA_03          ] 1200/26403 jobs | nodes=1410439 fb=0 surv=0 | 13.1s
+    [PROG 3DA_03          ] 1600/26403 jobs | nodes=1464058 fb=0 surv=0 | 13.4s
+    [PROG 3DA_03          ] 2000/26403 jobs | nodes=1529166 fb=0 surv=0 | 13.7s
+    [PROG 3DA_03          ] 2400/26403 jobs | nodes=1575094 fb=0 surv=0 | 14.0s
+    [PROG 3DA_03          ] 2800/26403 jobs | nodes=1639327 fb=0 surv=0 | 14.4s
+    [PROG 3DA_03          ] 3200/26403 jobs | nodes=1683135 fb=0 surv=0 | 14.6s
+    [PROG 3DA_03          ] 3600/26403 jobs | nodes=1766784 fb=0 surv=0 | 15.1s
+    [PROG 3DA_03          ] 4000/26403 jobs | nodes=1829026 fb=0 surv=0 | 15.5s
+    [PROG 3DA_03          ] 4400/26403 jobs | nodes=2152702 fb=0 surv=0 | 17.4s
+    [PROG 3DA_03          ] 4800/26403 jobs | nodes=2529017 fb=0 surv=0 | 19.7s
+    [PROG 3DA_03          ] 5200/26403 jobs | nodes=2642619 fb=0 surv=0 | 20.3s
+    [PROG 3DA_03          ] 5600/26403 jobs | nodes=2693665 fb=0 surv=0 | 20.6s
+    [PROG 3DA_03          ] 6000/26403 jobs | nodes=2751537 fb=0 surv=0 | 20.9s
+    [PROG 3DA_03          ] 6400/26403 jobs | nodes=2884262 fb=0 surv=0 | 22.0s
+    [PROG 3DA_03          ] 6800/26403 jobs | nodes=3255390 fb=0 surv=0 | 25.8s
+    [PROG 3DA_03          ] 7200/26403 jobs | nodes=3516754 fb=0 surv=0 | 28.3s
+    [PROG 3DA_03          ] 7600/26403 jobs | nodes=3611439 fb=0 surv=0 | 29.2s
+    [PROG 3DA_03          ] 8000/26403 jobs | nodes=3689939 fb=0 surv=0 | 29.9s
+    [PROG 3DA_03          ] 8400/26403 jobs | nodes=3772471 fb=0 surv=0 | 30.6s
+    [PROG 3DA_03          ] 8800/26403 jobs | nodes=3854559 fb=0 surv=0 | 31.3s
+    [PROG 3DA_03          ] 9200/26403 jobs | nodes=3970124 fb=0 surv=0 | 32.3s
+    [PROG 3DA_03          ] 9600/26403 jobs | nodes=4068089 fb=0 surv=0 | 33.2s
+    [PROG 3DA_03          ] 10000/26403 jobs | nodes=4161775 fb=0 surv=0 | 34.0s
+    [PROG 3DA_03          ] 10400/26403 jobs | nodes=4229279 fb=0 surv=0 | 34.5s
+    [PROG 3DA_03          ] 10800/26403 jobs | nodes=4290919 fb=0 surv=0 | 35.0s
+    [PROG 3DA_03          ] 11200/26403 jobs | nodes=4362155 fb=0 surv=0 | 35.6s
+    [PROG 3DA_03          ] 11600/26403 jobs | nodes=4427904 fb=0 surv=0 | 36.2s
+    [PROG 3DA_03          ] 12000/26403 jobs | nodes=4495701 fb=0 surv=0 | 36.8s
+    [PROG 3DA_03          ] 12400/26403 jobs | nodes=4570032 fb=0 surv=0 | 37.5s
+    [PROG 3DA_03          ] 12800/26403 jobs | nodes=4938595 fb=0 surv=0 | 41.4s
+    [PROG 3DA_03          ] 13200/26403 jobs | nodes=5112376 fb=0 surv=0 | 43.0s
+    [PROG 3DA_03          ] 13600/26403 jobs | nodes=5210580 fb=0 surv=0 | 43.8s
+    [PROG 3DA_03          ] 14000/26403 jobs | nodes=5269586 fb=0 surv=0 | 44.4s
+    [PROG 3DA_03          ] 14400/26403 jobs | nodes=5309485 fb=0 surv=0 | 44.7s
+    [PROG 3DA_03          ] 14800/26403 jobs | nodes=5361740 fb=0 surv=0 | 45.2s
+    [PROG 3DA_03          ] 15200/26403 jobs | nodes=5420249 fb=0 surv=0 | 45.7s
+    [PROG 3DA_03          ] 15600/26403 jobs | nodes=5480893 fb=0 surv=0 | 46.3s
+    [PROG 3DA_03          ] 16000/26403 jobs | nodes=5594702 fb=0 surv=0 | 47.3s
+    [PROG 3DA_03          ] 16400/26403 jobs | nodes=5620503 fb=0 surv=0 | 47.5s
+    [PROG 3DA_03          ] 16800/26403 jobs | nodes=5655747 fb=0 surv=0 | 47.8s
+    [PROG 3DA_03          ] 17200/26403 jobs | nodes=5763531 fb=0 surv=0 | 48.8s
+    [PROG 3DA_03          ] 17600/26403 jobs | nodes=5786860 fb=0 surv=0 | 49.0s
+    [PROG 3DA_03          ] 18000/26403 jobs | nodes=5969626 fb=0 surv=0 | 51.0s
+    [PROG 3DA_03          ] 18400/26403 jobs | nodes=6082577 fb=0 surv=0 | 52.0s
+    [PROG 3DA_03          ] 18800/26403 jobs | nodes=6134638 fb=0 surv=0 | 52.4s
+    [PROG 3DA_03          ] 19200/26403 jobs | nodes=6155035 fb=0 surv=0 | 52.6s
+    [PROG 3DA_03          ] 19600/26403 jobs | nodes=6168293 fb=0 surv=0 | 52.8s
+    [PROG 3DA_03          ] 20000/26403 jobs | nodes=6192456 fb=0 surv=0 | 53.0s
+    [PROG 3DA_03          ] 20400/26403 jobs | nodes=6228719 fb=0 surv=0 | 53.4s
+    [PROG 3DA_03          ] 20800/26403 jobs | nodes=6269850 fb=0 surv=0 | 53.7s
+    [PROG 3DA_03          ] 21200/26403 jobs | nodes=6339269 fb=0 surv=0 | 54.3s
+    [PROG 3DA_03          ] 21600/26403 jobs | nodes=6380880 fb=0 surv=0 | 54.7s
+    [PROG 3DA_03          ] 22000/26403 jobs | nodes=6464124 fb=0 surv=0 | 55.4s
+    [PROG 3DA_03          ] 22400/26403 jobs | nodes=6529842 fb=0 surv=0 | 56.0s
+    [PROG 3DA_03          ] 22800/26403 jobs | nodes=6560991 fb=0 surv=0 | 56.2s
+    [PROG 3DA_03          ] 23200/26403 jobs | nodes=6594276 fb=0 surv=0 | 56.5s
+    [PROG 3DA_03          ] 23600/26403 jobs | nodes=6668171 fb=0 surv=0 | 57.3s
+    [PROG 3DA_03          ] 24000/26403 jobs | nodes=6706608 fb=0 surv=0 | 57.7s
+    [PROG 3DA_03          ] 24400/26403 jobs | nodes=6793812 fb=0 surv=0 | 58.5s
+    [PROG 3DA_03          ] 24800/26403 jobs | nodes=6841550 fb=0 surv=0 | 59.0s
+    [PROG 3DA_03          ] 25200/26403 jobs | nodes=6914342 fb=0 surv=0 | 59.6s
+    [PROG 3DA_03          ] 25600/26403 jobs | nodes=6960121 fb=0 surv=0 | 60.0s
+    [PROG 3DA_03          ] 26000/26403 jobs | nodes=7042415 fb=0 surv=0 | 60.8s
+    [PROG 3DA_03          ] 26400/26403 jobs | nodes=7079981 fb=0 surv=0 | 61.2s
+    [PROG 3DA_03          ] 26403/26403 jobs | nodes=7081018 fb=0 surv=0 | 61.3s
+  [TASK 3DA_03              ] cand=246 jobs=26403 | nodes=  7081018 pfast=     17 pdual=  5077897 fb=    0 surv=  0 | 61.258s
+  [TASK 3DA_23              ] INFEASIBLE AT INIT | 0.000s
+  [TASK 3DA_34              ] cand=187 jobs=1469 | nodes=    33005 pfast=      0 pdual=    19814 fb=    0 surv=  0 | 0.748s
+  [TASK 3DA_36              ] cand=193 jobs=1049 | nodes=    16645 pfast=      0 pdual=    10385 fb=    0 surv=  0 | 0.848s
+    [PROG 3DB_03          ] 400/28115 jobs | nodes=608190 fb=0 surv=0 | 14.8s
+    [PROG 3DB_03          ] 800/28115 jobs | nodes=1239562 fb=0 surv=0 | 18.5s
+    [PROG 3DB_03          ] 1200/28115 jobs | nodes=1512111 fb=0 surv=0 | 20.2s
+    [PROG 3DB_03          ] 1600/28115 jobs | nodes=1755438 fb=0 surv=0 | 21.6s
+    [PROG 3DB_03          ] 2000/28115 jobs | nodes=1815069 fb=0 surv=0 | 21.9s
+    [PROG 3DB_03          ] 2400/28115 jobs | nodes=1845646 fb=0 surv=0 | 22.1s
+    [PROG 3DB_03          ] 2800/28115 jobs | nodes=1883438 fb=0 surv=0 | 22.3s
+    [PROG 3DB_03          ] 3200/28115 jobs | nodes=1907026 fb=0 surv=0 | 22.4s
+    [PROG 3DB_03          ] 3600/28115 jobs | nodes=1940358 fb=0 surv=0 | 22.6s
+    [PROG 3DB_03          ] 4000/28115 jobs | nodes=2037287 fb=0 surv=0 | 23.1s
+    [PROG 3DB_03          ] 4400/28115 jobs | nodes=2095656 fb=0 surv=0 | 23.5s
+    [PROG 3DB_03          ] 4800/28115 jobs | nodes=2186815 fb=0 surv=0 | 24.0s
+    [PROG 3DB_03          ] 5200/28115 jobs | nodes=2246802 fb=0 surv=0 | 24.3s
+    [PROG 3DB_03          ] 5600/28115 jobs | nodes=2280109 fb=0 surv=0 | 24.5s
+    [PROG 3DB_03          ] 6000/28115 jobs | nodes=2306325 fb=0 surv=0 | 24.6s
+    [PROG 3DB_03          ] 6400/28115 jobs | nodes=2333809 fb=0 surv=0 | 24.8s
+    [PROG 3DB_03          ] 6800/28115 jobs | nodes=2358643 fb=0 surv=0 | 24.9s
+    [PROG 3DB_03          ] 7200/28115 jobs | nodes=2385443 fb=0 surv=0 | 25.1s
+    [PROG 3DB_03          ] 7600/28115 jobs | nodes=2495454 fb=0 surv=0 | 25.7s
+    [PROG 3DB_03          ] 8000/28115 jobs | nodes=2531851 fb=0 surv=0 | 25.9s
+    [PROG 3DB_03          ] 8400/28115 jobs | nodes=2628140 fb=0 surv=0 | 26.5s
+    [PROG 3DB_03          ] 8800/28115 jobs | nodes=2665365 fb=0 surv=0 | 26.7s
+    [PROG 3DB_03          ] 9200/28115 jobs | nodes=2732808 fb=0 surv=0 | 27.0s
+    [PROG 3DB_03          ] 9600/28115 jobs | nodes=2818253 fb=0 surv=0 | 27.5s
+    [PROG 3DB_03          ] 10000/28115 jobs | nodes=2905116 fb=0 surv=0 | 28.0s
+    [PROG 3DB_03          ] 10400/28115 jobs | nodes=3025794 fb=0 surv=0 | 28.7s
+    [PROG 3DB_03          ] 10800/28115 jobs | nodes=3066216 fb=0 surv=0 | 28.9s
+    [PROG 3DB_03          ] 11200/28115 jobs | nodes=3133147 fb=0 surv=0 | 29.3s
+    [PROG 3DB_03          ] 11600/28115 jobs | nodes=3213168 fb=0 surv=0 | 29.7s
+    [PROG 3DB_03          ] 12000/28115 jobs | nodes=3298368 fb=0 surv=0 | 30.2s
+    [PROG 3DB_03          ] 12400/28115 jobs | nodes=3383740 fb=0 surv=0 | 30.7s
+    [PROG 3DB_03          ] 12800/28115 jobs | nodes=3447043 fb=0 surv=0 | 31.0s
+    [PROG 3DB_03          ] 13200/28115 jobs | nodes=3731832 fb=0 surv=0 | 32.7s
+    [PROG 3DB_03          ] 13600/28115 jobs | nodes=3961417 fb=0 surv=0 | 33.9s
+    [PROG 3DB_03          ] 14000/28115 jobs | nodes=4144637 fb=0 surv=0 | 35.0s
+    [PROG 3DB_03          ] 14400/28115 jobs | nodes=4382828 fb=0 surv=0 | 36.3s
+    [PROG 3DB_03          ] 14800/28115 jobs | nodes=4571410 fb=0 surv=0 | 37.3s
+    [PROG 3DB_03          ] 15200/28115 jobs | nodes=4723066 fb=0 surv=0 | 38.2s
+    [PROG 3DB_03          ] 15600/28115 jobs | nodes=4775102 fb=0 surv=0 | 38.5s
+    [PROG 3DB_03          ] 16000/28115 jobs | nodes=4790950 fb=0 surv=0 | 38.5s
+    [PROG 3DB_03          ] 16400/28115 jobs | nodes=4804959 fb=0 surv=0 | 38.6s
+    [PROG 3DB_03          ] 16800/28115 jobs | nodes=4825913 fb=0 surv=0 | 38.7s
+    [PROG 3DB_03          ] 17200/28115 jobs | nodes=4865914 fb=0 surv=0 | 39.0s
+    [PROG 3DB_03          ] 17600/28115 jobs | nodes=4903035 fb=0 surv=0 | 39.1s
+    [PROG 3DB_03          ] 18000/28115 jobs | nodes=4930050 fb=0 surv=0 | 39.3s
+    [PROG 3DB_03          ] 18400/28115 jobs | nodes=4951628 fb=0 surv=0 | 39.4s
+    [PROG 3DB_03          ] 18800/28115 jobs | nodes=4966254 fb=0 surv=0 | 39.5s
+    [PROG 3DB_03          ] 19200/28115 jobs | nodes=4978301 fb=0 surv=0 | 39.6s
+    [PROG 3DB_03          ] 19600/28115 jobs | nodes=4992705 fb=0 surv=0 | 39.6s
+    [PROG 3DB_03          ] 20000/28115 jobs | nodes=5026029 fb=0 surv=0 | 39.8s
+    [PROG 3DB_03          ] 20400/28115 jobs | nodes=5060308 fb=0 surv=0 | 40.0s
+    [PROG 3DB_03          ] 20800/28115 jobs | nodes=5087194 fb=0 surv=0 | 40.1s
+    [PROG 3DB_03          ] 21200/28115 jobs | nodes=5160323 fb=0 surv=0 | 40.5s
+    [PROG 3DB_03          ] 21600/28115 jobs | nodes=5226604 fb=0 surv=0 | 40.9s
+    [PROG 3DB_03          ] 22000/28115 jobs | nodes=5252467 fb=0 surv=0 | 41.0s
+    [PROG 3DB_03          ] 22400/28115 jobs | nodes=5324639 fb=0 surv=0 | 41.4s
+    [PROG 3DB_03          ] 22800/28115 jobs | nodes=5368200 fb=0 surv=0 | 41.6s
+    [PROG 3DB_03          ] 23200/28115 jobs | nodes=5401435 fb=0 surv=0 | 41.8s
+    [PROG 3DB_03          ] 23600/28115 jobs | nodes=5479897 fb=0 surv=0 | 42.2s
+    [PROG 3DB_03          ] 24000/28115 jobs | nodes=5529138 fb=0 surv=0 | 42.5s
+    [PROG 3DB_03          ] 24400/28115 jobs | nodes=5609037 fb=0 surv=0 | 43.0s
+    [PROG 3DB_03          ] 24800/28115 jobs | nodes=5685104 fb=0 surv=0 | 43.4s
+    [PROG 3DB_03          ] 25200/28115 jobs | nodes=5739274 fb=0 surv=0 | 43.7s
+    [PROG 3DB_03          ] 25600/28115 jobs | nodes=5831870 fb=0 surv=0 | 44.2s
+    [PROG 3DB_03          ] 26000/28115 jobs | nodes=5884881 fb=0 surv=0 | 44.5s
+    [PROG 3DB_03          ] 26400/28115 jobs | nodes=5956203 fb=0 surv=0 | 44.9s
+    [PROG 3DB_03          ] 26800/28115 jobs | nodes=6005936 fb=0 surv=0 | 45.2s
+    [PROG 3DB_03          ] 27200/28115 jobs | nodes=6032836 fb=0 surv=0 | 45.4s
+    [PROG 3DB_03          ] 27600/28115 jobs | nodes=6104292 fb=0 surv=0 | 45.8s
+    [PROG 3DB_03          ] 28000/28115 jobs | nodes=6156347 fb=0 surv=0 | 46.1s
+    [PROG 3DB_03          ] 28115/28115 jobs | nodes=6164724 fb=0 surv=0 | 46.3s
+  [TASK 3DB_03              ] cand=245 jobs=28115 | nodes=  6164724 pfast=      0 pdual=  4482415 fb=    0 surv=  0 | 46.294s
+    [PROG 3DB_04          ] 800/16984 jobs | nodes=261497 fb=0 surv=0 | 4.3s
+    [PROG 3DB_04          ] 1200/16984 jobs | nodes=371289 fb=0 surv=0 | 4.9s
+    [PROG 3DB_04          ] 1600/16984 jobs | nodes=477495 fb=0 surv=0 | 5.5s
+    [PROG 3DB_04          ] 2000/16984 jobs | nodes=524310 fb=0 surv=0 | 5.7s
+    [PROG 3DB_04          ] 2400/16984 jobs | nodes=628789 fb=0 surv=0 | 6.3s
+    [PROG 3DB_04          ] 2800/16984 jobs | nodes=658602 fb=0 surv=0 | 6.5s
+    [PROG 3DB_04          ] 3200/16984 jobs | nodes=691673 fb=0 surv=0 | 6.7s
+    [PROG 3DB_04          ] 3600/16984 jobs | nodes=763840 fb=0 surv=0 | 7.0s
+    [PROG 3DB_04          ] 4000/16984 jobs | nodes=823263 fb=0 surv=0 | 7.4s
+    [PROG 3DB_04          ] 4400/16984 jobs | nodes=895735 fb=0 surv=0 | 7.7s
+    [PROG 3DB_04          ] 4800/16984 jobs | nodes=935773 fb=0 surv=0 | 7.9s
+    [PROG 3DB_04          ] 5200/16984 jobs | nodes=956727 fb=0 surv=0 | 8.0s
+    [PROG 3DB_04          ] 5600/16984 jobs | nodes=976385 fb=0 surv=0 | 8.1s
+    [PROG 3DB_04          ] 6000/16984 jobs | nodes=991309 fb=0 surv=0 | 8.2s
+    [PROG 3DB_04          ] 6400/16984 jobs | nodes=1008866 fb=0 surv=0 | 8.3s
+    [PROG 3DB_04          ] 6800/16984 jobs | nodes=1077532 fb=0 surv=0 | 8.7s
+    [PROG 3DB_04          ] 7200/16984 jobs | nodes=1147033 fb=0 surv=0 | 9.0s
+    [PROG 3DB_04          ] 7600/16984 jobs | nodes=1177219 fb=0 surv=0 | 9.2s
+    [PROG 3DB_04          ] 8000/16984 jobs | nodes=1188929 fb=0 surv=0 | 9.2s
+    [PROG 3DB_04          ] 8400/16984 jobs | nodes=1202278 fb=0 surv=0 | 9.3s
+    [PROG 3DB_04          ] 8800/16984 jobs | nodes=1223442 fb=0 surv=0 | 9.4s
+    [PROG 3DB_04          ] 9200/16984 jobs | nodes=1245088 fb=0 surv=0 | 9.5s
+    [PROG 3DB_04          ] 9600/16984 jobs | nodes=1264376 fb=0 surv=0 | 9.6s
+    [PROG 3DB_04          ] 10000/16984 jobs | nodes=1295700 fb=0 surv=0 | 9.7s
+    [PROG 3DB_04          ] 10400/16984 jobs | nodes=1345218 fb=0 surv=0 | 10.0s
+    [PROG 3DB_04          ] 10800/16984 jobs | nodes=1392391 fb=0 surv=0 | 10.2s
+    [PROG 3DB_04          ] 11200/16984 jobs | nodes=1408694 fb=0 surv=0 | 10.3s
+    [PROG 3DB_04          ] 11600/16984 jobs | nodes=1424489 fb=0 surv=0 | 10.4s
+    [PROG 3DB_04          ] 12000/16984 jobs | nodes=1442046 fb=0 surv=0 | 10.4s
+    [PROG 3DB_04          ] 12400/16984 jobs | nodes=1457854 fb=0 surv=0 | 10.5s
+    [PROG 3DB_04          ] 12800/16984 jobs | nodes=1476635 fb=0 surv=0 | 10.6s
+    [PROG 3DB_04          ] 13200/16984 jobs | nodes=1523301 fb=0 surv=0 | 10.8s
+    [PROG 3DB_04          ] 13600/16984 jobs | nodes=1551389 fb=0 surv=0 | 11.0s
+    [PROG 3DB_04          ] 14000/16984 jobs | nodes=1559099 fb=0 surv=0 | 11.0s
+    [PROG 3DB_04          ] 14400/16984 jobs | nodes=1566656 fb=0 surv=0 | 11.0s
+    [PROG 3DB_04          ] 14800/16984 jobs | nodes=1579306 fb=0 surv=0 | 11.1s
+    [PROG 3DB_04          ] 15200/16984 jobs | nodes=1607193 fb=0 surv=0 | 11.2s
+    [PROG 3DB_04          ] 15600/16984 jobs | nodes=1632582 fb=0 surv=0 | 11.4s
+    [PROG 3DB_04          ] 16000/16984 jobs | nodes=1661037 fb=0 surv=0 | 11.5s
+    [PROG 3DB_04          ] 16400/16984 jobs | nodes=1683095 fb=0 surv=0 | 11.6s
+    [PROG 3DB_04          ] 16800/16984 jobs | nodes=1704369 fb=0 surv=0 | 11.7s
+    [PROG 3DB_04          ] 16984/16984 jobs | nodes=1712972 fb=0 surv=0 | 11.8s
+  [TASK 3DB_04              ] cand=226 jobs=16984 | nodes=  1712972 pfast=      0 pdual=  1224382 fb=    0 surv=  0 | 11.795s
+    [PROG 3DB_06          ] 10400/11613 jobs | nodes=433479 fb=0 surv=0 | 4.0s
+    [PROG 3DB_06          ] 10800/11613 jobs | nodes=453583 fb=0 surv=0 | 4.1s
+    [PROG 3DB_06          ] 11200/11613 jobs | nodes=472354 fb=0 surv=0 | 4.2s
+    [PROG 3DB_06          ] 11600/11613 jobs | nodes=490909 fb=0 surv=0 | 4.3s
+    [PROG 3DB_06          ] 11613/11613 jobs | nodes=491357 fb=0 surv=0 | 4.3s
+  [TASK 3DB_06              ] cand=229 jobs=11613 | nodes=   491357 pfast=      0 pdual=   341360 fb=    0 surv=  0 | 4.304s
+  [TASK 3DB_14              ] cand=179 jobs=1144 | nodes=    21999 pfast=      0 pdual=    13555 fb=    0 surv=  0 | 0.328s
+  [TASK 3DB_16              ] cand=189 jobs=1045 | nodes=    12141 pfast=      0 pdual=     7654 fb=    0 surv=  0 | 0.254s
+=== DONE in 142.953s | TOTAL nodes=18181433 pfast=691 pdual=13009806 fb=0 survivors=0 ===

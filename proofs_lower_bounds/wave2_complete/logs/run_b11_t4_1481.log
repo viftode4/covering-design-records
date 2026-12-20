@@ -1,0 +1,15 @@
+=== Exact 64-Bit Integer-Certified b=11, t=4 Prover (5-Orbit Case1A) ===
+Threshold: P/Q = 1481/1000 (1.481000), threads=28, out=C:\Users\fenshen\.gemini\antigravity\brain\b89d0b3e-7efd-4a3e-b65b-3be40d75df01\scratch\surv_1481.txt
+[DONE Case3_0134     ] pruned at root! init_cand=203 time=0.000s
+[DONE Case2A_2345    ] cand=245 fu4=10 tasks=  10 nodes=      887 pfast=    4 pdual=      582 fb=    0 surv=   0 time=0.010s
+[DONE Case2Bi_1246   ] cand=241 fu4=10 tasks=  10 nodes=      161 pfast=    1 pdual=      107 fb=    0 surv=   0 time=0.004s
+[DONE Case2Bii_1234  ] cand=253 fu4=10 tasks=  10 nodes=      831 pfast=   16 pdual=      523 fb=    0 surv=   0 time=0.014s
+[DONE Case1A_0149    ] cand=356 fu4=10 tasks=3281 nodes=  3356460 pfast=    0 pdual=  2721790 fb=    0 surv=   0 time=13.759s
+[DONE Case1A_0129    ] cand=338 fu4=10 tasks=2245 nodes=   536977 pfast=    0 pdual=   431095 fb=    0 surv=   0 time=2.730s
+[DONE Case1A_2579    ] cand=286 fu4=10 tasks= 451 nodes=      652 pfast=    0 pdual=      602 fb=    0 surv=   0 time=0.027s
+[DONE Case1A_0249    ] cand=308 fu4=10 tasks=1642 nodes=   164045 pfast=    0 pdual=   128656 fb=    0 surv=   0 time=0.901s
+[DONE Case1A_1259    ] cand=273 fu4=10 tasks= 757 nodes=    16019 pfast=    0 pdual=    12524 fb=    0 surv=   0 time=0.106s
+[DONE Case1B_1247    ] cand=335 fu4= 9 tasks=1651 nodes=   503436 pfast=   82 pdual=   383054 fb=    0 surv=   0 time=2.710s
+[DONE Case1C_1245    ] pruned at root! init_cand=260 time=0.000s
+[DONE Case1D_1234    ] cand=248 fu4= 8 tasks=   0 nodes=        0 pfast=    0 pdual=       11 fb=    0 surv=   0 time=0.002s
+TOTAL: P/Q=1481/1000 nodes=4579468 pfast=103 pdual=3678944 fb=0 survivors=0 time=20.266s

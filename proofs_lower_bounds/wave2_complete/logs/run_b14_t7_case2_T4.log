@@ -1,0 +1,12 @@
+=== Exact 64-Bit Integer-Certified b=14, t=7, max|E|<=3 Prover ===
+Threshold: P/Q = 1221 / 1000 = 1.221000
+  [TASK Case2B            ] init_cand=153 | nodes=        1 pfast=      0 pdual=        1 fb=     0 surv=  0 | 0.000s
+=== DONE in 0.000s | TOTAL nodes=1 pfast=0 pdual=1 fb=0 survivors=0 ===
+=== Exact 64-Bit Integer-Certified b=14, t=7, max|E|<=3 Prover ===
+Threshold: P/Q = 1221 / 1000 = 1.221000
+  [TASK Case2A            ] init_cand=144 | nodes=       15 pfast=      0 pdual=       14 fb=     0 surv=  0 | 0.002s
+=== DONE in 0.002s | TOTAL nodes=15 pfast=0 pdual=14 fb=0 survivors=0 ===
+=== Exact 64-Bit Integer-Certified b=14, t=7, max|E|<=3 Prover ===
+Threshold: P/Q = 1221 / 1000 = 1.221000
+  [TASK Case1_T4_hub67    ] init_cand=286 | nodes=        1 pfast=      0 pdual=        1 fb=     0 surv=  0 | 0.001s
+=== DONE in 0.001s | TOTAL nodes=1 pfast=0 pdual=1 fb=0 survivors=0 ===

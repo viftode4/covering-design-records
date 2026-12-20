@@ -1,0 +1,41 @@
+=== Exact 64-Bit Integer-Certified b=11, t=5, max|E|<=3 Prover ===
+Threshold: P/Q = 1318/1000 (1.318000), threads=28, out=C:\Users\fenshen\.gemini\antigravity\brain\b89d0b3e-7efd-4a3e-b65b-3be40d75df01\scratch\surv_b11_t5_1318.txt
+[DONE Case3_2inter      ] pruned at root! cand= 59 time=0.000s
+[DONE Case2A_135        ] cand= 90 tasks=  13 nodes=       35 pdual=       27 fb=   0 surv=   0 time=0.002s
+[DONE Case2B_123        ] pruned at root! cand= 96 time=0.000s
+[DONE C1A_019_no10      ] cand=132 tasks= 324 nodes=   359107 pdual=   267417 fb=   0 surv=   9 time=2.500s
+[DONE C1A_019_0110      ] cand=144 tasks=1206 nodes=  5180134 pdual=  3993397 fb=   0 surv=   0 time=22.366s
+[DONE C1A_019_0210      ] pruned at root! cand=125 time=0.000s
+[DONE C1A_019_0310      ] cand=140 tasks=1144 nodes=  2361421 pdual=  1771046 fb=   0 surv=   0 time=7.895s
+[DONE C1A_019_2310      ] pruned at root! cand=113 time=0.000s
+[DONE C1A_019_3410      ] cand=126 tasks= 362 nodes=    11527 pdual=     7904 fb=   0 surv=   6 time=0.036s
+[DONE C1A_039_no10      ] cand=128 tasks= 269 nodes=   128053 pdual=    91569 fb=   0 surv=   0 time=0.707s
+[DONE C1A_039_0310      ] cand=140 tasks= 808 nodes=   560865 pdual=   404900 fb=   0 surv=   0 time=2.902s
+[DONE C1A_039_0110      ] cand=136 tasks= 763 nodes=   259956 pdual=   193019 fb=   0 surv=   0 time=0.854s
+[DONE C1A_039_1210      ] pruned at root! cand=111 time=0.000s
+[DONE C1A_039_1310      ] cand=129 tasks= 515 nodes=    57491 pdual=    38692 fb=   0 surv=   0 time=0.202s
+[DONE C1A_039_1410      ] cand=119 tasks= 193 nodes=     3982 pdual=     2723 fb=   0 surv=   0 time=0.019s
+[DONE C1B_017_0         ] cand=150 tasks= 991 nodes=  6650364 pdual=  5275875 fb=   0 surv=   0 time=32.875s
+[DONE C1B_017_1         ] cand=137 tasks= 583 nodes=   230592 pdual=   174199 fb=   0 surv=   0 time=1.131s
+[DONE C1B_017_2         ] cand=147 tasks= 997 nodes=  3123559 pdual=  2431056 fb=   0 surv=   0 time=12.600s
+[DONE C1B_017_3         ] cand=128 tasks= 480 nodes=    44668 pdual=    33248 fb=   0 surv=   0 time=0.203s
+[DONE C1B_017_4         ] cand=124 tasks= 446 nodes=    29372 pdual=    22085 fb=   0 surv=   0 time=0.126s
+[DONE C1B_017_5         ] pruned at root! cand= 83 time=0.000s
+[DONE C1B_017_6         ] cand=131 tasks= 637 nodes=    40174 pdual=    29542 fb=   0 surv=   0 time=0.146s
+[DONE C1B_017_7         ] cand=117 tasks= 247 nodes=     2542 pdual=     1854 fb=   0 surv=   0 time=0.018s
+[DONE C1B_037_0         ] cand=147 tasks=1291 nodes=  6748339 pdual=  5273696 fb=   0 surv=   0 time=30.230s
+[DONE C1B_037_1         ] cand=143 tasks=1009 nodes=  2836959 pdual=  2231225 fb=   0 surv=   0 time=12.343s
+[DONE C1B_037_2         ] cand=139 tasks=1033 nodes=  1067496 pdual=   841612 fb=   0 surv=   0 time=4.076s
+[DONE C1B_037_3         ] cand=133 tasks= 762 nodes=    61398 pdual=    46046 fb=   0 surv=   0 time=0.205s
+[DONE C1B_037_4         ] cand=118 tasks= 441 nodes=    14463 pdual=    10969 fb=   0 surv=   0 time=0.076s
+[DONE C1B_037_5         ] cand=126 tasks= 684 nodes=    35923 pdual=    27472 fb=   0 surv=   0 time=0.115s
+[DONE C1B_037_6         ] cand=112 tasks= 230 nodes=     2379 pdual=     1669 fb=   0 surv=   0 time=0.015s
+[DONE C1B_067_0         ] cand=135 tasks= 613 nodes=    17707 pdual=    12971 fb=   0 surv=   0 time=0.078s
+[DONE C1B_067_1         ] cand=121 tasks= 355 nodes=    18362 pdual=    13329 fb=   0 surv=   0 time=0.079s
+[DONE C1B_067_2         ] cand=129 tasks= 445 nodes=    18204 pdual=    13139 fb=   0 surv=   0 time=0.070s
+[DONE C1B_067_3         ] pruned at root! cand= 76 time=0.000s
+[DONE C1B_067_4         ] cand=113 tasks= 224 nodes=     2448 pdual=     1763 fb=   0 surv=   0 time=0.016s
+[DONE C1B_067_5         ] cand=110 tasks= 161 nodes=      574 pdual=      410 fb=   0 surv=   0 time=0.009s
+[DONE C1B_067_6         ] cand=105 tasks= 157 nodes=     1072 pdual=      770 fb=   0 surv=   0 time=0.009s
+[DONE C1B_067_7         ] cand=115 tasks= 222 nodes=     1157 pdual=      844 fb=   0 surv=   0 time=0.011s
+TOTAL: P/Q=1318/1000 nodes=29870323 pfast=9945 pdual=23214468 fb=0 survivors=15 time=131.922s
