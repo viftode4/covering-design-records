@@ -15,7 +15,7 @@ Twenty-nine verified upper-bound improvements (**−224 blocks cumulative** agai
 
 ## Exact Lower-Bound Proofs & Twenty New Exact Covering Numbers (`t = 3, 4, 5, 6, 7, 8`)
 
-**Cumulative Lower-Bound Breakthrough (Wave 2 + Wave 3 — Zenodo `v2.0.0` DOI [10.5281/zenodo.25445448](https://doi.org/10.5281/zenodo.25445448))**: **93 net-new world-record lower bounds**, including **20 brand-new exact covering numbers** spanning **all six dimensions** $`t \in \{3, 4, 5, 6, 7, 8\}`$ and **six infinite families**, strictly beyond both the March 1, 2026 frozen LJCR table and Alfonso Gippini Requeijo (`arXiv:2610.31696`, October 2026; 25 settled values refuting $`L \le 10`$ blocks / exact values $`\le 11`$) together with its complete Schönheim/monotonicity closure.
+**Cumulative Lower-Bound Breakthrough (Wave 2 + Wave 3 — Zenodo `v2.0.0` DOI [10.5281/zenodo.25445448](https://doi.org/10.5281/zenodo.25445448) · Cairn Commons [`C-206`](https://cairn-commons.com/claims/C-206))**: **93 net-new world-record lower bounds**, including **20 brand-new exact covering numbers** spanning **all six dimensions** $`t \in \{3, 4, 5, 6, 7, 8\}`$ and **six infinite families**, strictly beyond both the March 1, 2026 frozen LJCR table and Alfonso Gippini Requeijo (`arXiv:2610.31696`, October 2026; 25 settled values refuting $`L \le 10`$ blocks / exact values $`\le 11`$) together with its complete Schönheim/monotonicity closure.
 
 ### Wave 3 Complete (`proofs_lower_bounds/wave3_complete/`) — +31 Net-New Records & +6 Exact Optima (All Six Dimensions $`t = 3 \dots 8`$)
 
