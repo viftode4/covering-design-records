@@ -29,7 +29,7 @@ $$
 Let $`[b] = \{0, 1, \dots, b-1\}`$. A $(v, k, t)$-covering design with $b$ blocks is a family of blocks $`B_0, B_1, \dots, B_{b-1} \subseteq [v]`$, each of size $`|B_i| \le k`$, such that every $t$-subset of $[v]$ is contained in at least one $`B_i`$. The elementary Schönheim bound $L(v, k, t)$ is defined recursively by $L(v, k, 0) = 1$ and
 
 $$
-L(v, k, t) = \left\lceil \frac{v}{k}\, L(v-1, k-1, t-1) \right\rceil \le C(v, k, t).
+L(v, k, t) = \left\lceil \frac{v}{k}\thinspace  L(v-1, k-1, t-1) \right\rceil \le C(v, k, t).
 $$
 
 ### Lemma 1 (Elementary Schönheim Bounds for $v/k \ge 3/2$)
@@ -93,7 +93,7 @@ a contradiction. (Also directly verified by exact HiGHS integer programming over
 > together with non-negative integers $`m_E \in \mathbb{Z}_{\ge 0}`$ for $`E \in \mathcal{H} \cup \{\{i\} : i \in [b]\} \cup \{\emptyset\}`$ such that:
 >
 > $$
-> \sum_{E :\, i \notin E} m_E \le k \quad (\forall i \in [b]) \qquad \text{and} \qquad \sum_E m_E \ge v. \qquad \text{(IP)}
+> \sum_{E :  i \notin E} m_E \le k \quad (\forall i \in [b]) \qquad \text{and} \qquad \sum_E m_E \ge v. \qquad \text{(IP)}
 > $$
 
 **Proof.**
@@ -112,7 +112,7 @@ For our target regime **$b = 11, t = 4$** with $`d_1 = 7, d_2 = 4, d_3 = 2, d_4 
 For any hypergraph $\mathcal{H}$ on $[11]$ (with singletons and $\emptyset$ always permitted), define its fractional covering ratio
 
 $$
-\mathrm{LP}(\mathcal{H}) = \max \left\lbrace \sum_{E} x_E : x_E \ge 0,\; \sum_{E :\, i \notin E} x_E \le 1 \;\; (\forall i \in [11]) \right\rbrace.
+\mathrm{LP}(\mathcal{H}) = \max \left\lbrace \sum_{E} x_E : x_E \ge 0,\quad \sum_{E :  i \notin E} x_E \le 1 \quad (\forall i \in [11]) \right\rbrace.
 $$
 
 Clearly any integer solution to (IP) satisfies $v / k \le \mathrm{LP}(\mathcal{H})$.
@@ -134,7 +134,7 @@ Clearly any integer solution to (IP) satisfies $v / k \le \mathrm{LP}(\mathcal{H
 **Proof.** Multiply each block constraint $`\sum_{E :\, i \notin E} x_E \le 1`$ by $`W_i \ge 0`$ and sum over $i \in [11]$:
 
 $$
-S = \sum_{i=0}^{10} W_i \ge \sum_{i=0}^{10} W_i \sum_{E :\, i \notin E} x_E = \sum_E x_E \, \mathrm{comp}_W(E) \ge \left(\min_E \mathrm{comp}_W(E)\right) \sum_E x_E.
+S = \sum_{i=0}^{10} W_i \ge \sum_{i=0}^{10} W_i \sum_{E :  i \notin E} x_E = \sum_E x_E \thinspace  \mathrm{comp}_W(E) \ge \left(\min_E \mathrm{comp}_W(E)\right) \sum_E x_E.
 $$
 
 Dividing yields the bound; substituting the three explicit integer vectors $W$ directly verifies (1)–(3). $\square$
