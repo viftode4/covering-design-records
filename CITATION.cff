@@ -7,11 +7,14 @@ authors:
     given-names: "Minjie"
     alias: "yuanminjie1-max"
 version: "2.0.0"
-doi: "10.5281/zenodo.25408531"
+doi: "10.5281/zenodo.25445448"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25408531"
     description: "Concept DOI representing all versions of this dataset"
+  - type: doi
+    value: "10.5281/zenodo.25445448"
+    description: "Version v2.0.0 Zenodo archive (Waves 2-3: 93 new lower bounds / 20 exact optima across t=3..8 + 29 upper-bound records)"
   - type: doi
     value: "10.5281/zenodo.25430379"
     description: "Version v1.4.0 Zenodo archive (Wave 1 b=11,t=4 lower-bound proof bundle + 29 upper-bound records)"

@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/github/1502940820.svg)](https://doi.org/10.5281/zenodo.25408531)
 
-- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v1.4.0 Archive (`b=11, t=4` Lower-Bound Proof Bundle + 29 Upper-Bound Records)**: [10.5281/zenodo.25430379](https://doi.org/10.5281/zenodo.25430379) · **v1.3.0**: [10.5281/zenodo.25424984](https://doi.org/10.5281/zenodo.25424984) · **v1.2.0**: [10.5281/zenodo.25420648](https://doi.org/10.5281/zenodo.25420648) · **v1.1.0**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
+- **Concept DOI (all versions)**: [10.5281/zenodo.25408531](https://doi.org/10.5281/zenodo.25408531) · **v2.0.0 Archive (Waves 2–3: 93 New Lower Bounds / 20 New Exact Optima Across `t=3..8` + 29 Upper-Bound Records)**: [10.5281/zenodo.25445448](https://doi.org/10.5281/zenodo.25445448) · **v1.4.0 (`b=11, t=4` Wave 1)**: [10.5281/zenodo.25430379](https://doi.org/10.5281/zenodo.25430379) · **v1.3.0**: [10.5281/zenodo.25424984](https://doi.org/10.5281/zenodo.25424984) · **v1.2.0**: [10.5281/zenodo.25420648](https://doi.org/10.5281/zenodo.25420648) · **v1.1.0**: [10.5281/zenodo.25413933](https://doi.org/10.5281/zenodo.25413933) · **v1.0.0**: [10.5281/zenodo.25408532](https://doi.org/10.5281/zenodo.25408532)
 
 Twenty-nine verified upper-bound improvements (**−224 blocks cumulative** against live standings) for combinatorial covering designs $C(v, k, t)$ across $t = 4$, $t = 5$, and $t = 6$, all live-checked against the [Covering Repository](https://www.coveringrepository.com/) (successor to Dan Gordon's La Jolla Covering Repository, frozen March 1, 2026) and [Cairn Commons](https://cairn-commons.com/problems/covering-designs) on **2026-12-19 – 2026-12-20**.
 
@@ -15,7 +15,7 @@ Twenty-nine verified upper-bound improvements (**−224 blocks cumulative** agai
 
 ## Exact Lower-Bound Proofs & Twenty New Exact Covering Numbers (`t = 3, 4, 5, 6, 7, 8`)
 
-**Cumulative Lower-Bound Breakthrough (Wave 2 + Wave 3)**: **93 net-new world-record lower bounds**, including **20 brand-new exact covering numbers** spanning **all six dimensions** $`t \in \{3, 4, 5, 6, 7, 8\}`$ and **six infinite families**, strictly beyond both the March 1, 2026 frozen LJCR table and Alfonso Gippini Requeijo (`arXiv:2610.31696`, October 2026; 25 settled values refuting $`L \le 10`$ blocks / exact values $`\le 11`$) together with its complete Schönheim/monotonicity closure.
+**Cumulative Lower-Bound Breakthrough (Wave 2 + Wave 3 — Zenodo `v2.0.0` DOI [10.5281/zenodo.25445448](https://doi.org/10.5281/zenodo.25445448))**: **93 net-new world-record lower bounds**, including **20 brand-new exact covering numbers** spanning **all six dimensions** $`t \in \{3, 4, 5, 6, 7, 8\}`$ and **six infinite families**, strictly beyond both the March 1, 2026 frozen LJCR table and Alfonso Gippini Requeijo (`arXiv:2610.31696`, October 2026; 25 settled values refuting $`L \le 10`$ blocks / exact values $`\le 11`$) together with its complete Schönheim/monotonicity closure.
 
 ### Wave 3 Complete (`proofs_lower_bounds/wave3_complete/`) — +31 Net-New Records & +6 Exact Optima (All Six Dimensions $`t = 3 \dots 8`$)
 
