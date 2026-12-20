@@ -1,0 +1,6 @@
+=== Exact 64-Bit Integer-Certified b=15, t=7, max|E|<=3 Prover (24-Thread) ===
+Threshold: P/Q = 1227 / 1000 = 1.227000
+  [TASK 3K3_no9_14    ] cand=232 jobs=    0 | nodes=        1 pfast=     0 pdual=        1 fb=    0 surv=   0 | 0.001s
+  [TASK 3K3_0_910     ] cand=244 jobs=    0 | nodes=        4 pfast=     0 pdual=        3 fb=    0 surv=   0 | 0.002s
+  [TASK 3K3_3_910     ] cand=203 jobs=   44 | nodes=    13883 pfast=    28 pdual=     8115 fb=    0 surv=   0 | 0.264s
+=== DONE in 0.267s | TOTAL nodes=13888 pfast=28 pdual=8119 fb=0 survivors=0 ===

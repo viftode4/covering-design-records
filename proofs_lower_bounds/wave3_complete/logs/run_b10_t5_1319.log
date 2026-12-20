@@ -1,0 +1,5 @@
+=== Exact 64-Bit Integer-Certified b=10, t=5, max|E|<=3, r2<=5 Prover ===
+Threshold: P/Q = 1319 / 1000 = 1.319000
+  [TASK Case2B    ] cand= 79 | nodes=  12930 pdual=   9553 fb=    0 surv=   0 | 0.263s
+  [TASK Case2A    ] cand= 74 | nodes=   1031 pdual=    721 fb=    0 surv=   0 | 0.029s
+=== DONE in 0.293s | TOTAL nodes=13961 pdual=10274 fb=0 survivors=0 ===

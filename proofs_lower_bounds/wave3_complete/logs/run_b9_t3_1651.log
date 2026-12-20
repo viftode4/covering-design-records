@@ -1,0 +1,10 @@
+=== Exact 64-Bit Integer-Certified b=9, t=3, max|E|<=4 Prover (24-Thread) ===
+Threshold: P/Q = 1651 / 1000 = 1.651000
+  [TASK Case3     ] cand=103 jobs=   0 | nodes=       1 pfast=     1 pdual=       0 fb=    0 surv=   0 | 0.001s
+  [TASK Case2A    ] cand=128 jobs=  43 | nodes=     346 pfast=     0 pdual=     226 fb=    0 surv=   0 | 0.018s
+  [TASK Case2Bi   ] cand=124 jobs=  24 | nodes=     213 pfast=     6 pdual=     137 fb=    0 surv=   0 | 0.010s
+  [TASK Case2Bii  ] cand=134 jobs=  96 | nodes=     869 pfast=    38 pdual=     490 fb=    0 surv=   0 | 0.030s
+  [TASK Case1B    ] cand=155 jobs= 278 | nodes=    5729 pfast=     0 pdual=    3900 fb=    0 surv=   0 | 0.087s
+  [TASK Case1D    ] cand=180 jobs= 788 | nodes=   44267 pfast=     0 pdual=   32350 fb=    0 surv=   0 | 0.328s
+  [TASK Case1E    ] cand=182 jobs= 868 | nodes=   62448 pfast=     0 pdual=   45129 fb=    0 surv=   0 | 0.394s
+=== DONE in 0.868s | TOTAL nodes=113873 pfast=45 pdual=82232 fb=0 survivors=0 ===

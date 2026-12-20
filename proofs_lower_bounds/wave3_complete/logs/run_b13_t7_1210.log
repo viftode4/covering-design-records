@@ -1,0 +1,10 @@
+=== Exact TB-Seeded 24-Thread Prover b=13, t=7 (C(23,19,7)>=14, P/Q=1210/1000) ===
+  [TASK 2B_s0_5111  ] cand=115 jobs= 109 | nodes=  96967 pdual=  72951 fb=   0 surv=   0 | 0.386s
+  [TASK 2B_s0_3311  ] cand=111 jobs=  18 | nodes=   9036 pdual=   6847 fb=   0 surv=   0 | 0.117s
+  [TASK 2B_s1_31111 ] cand=115 jobs=  42 | nodes=   9814 pdual=   7401 fb=   0 surv=   0 | 0.068s
+  [TASK 2B_s2_111111] cand=118 jobs= 197 | nodes= 152034 pdual= 110500 fb=   0 surv=   0 | 1.128s
+  [TASK 2A_s0_511   ] cand=114 jobs= 303 | nodes= 422840 pdual= 311558 fb=   0 surv=   0 | 3.319s
+  [TASK 2A_s0_331   ] cand=110 jobs= 164 | nodes=  31660 pdual=  23615 fb=   0 surv=   0 | 0.367s
+  [TASK 2A_s1_3111  ] cand=113 jobs= 253 | nodes= 391021 pdual= 298077 fb=   0 surv=   0 | 3.808s
+  [TASK 2A_s2_11111 ] cand=115 jobs= 285 | nodes=1238451 pdual= 952926 fb=   0 surv=   0 | 12.673s
+=== DONE in 21.866s | TOTAL nodes=2351823 pdual=1783875 fb=0 survivors=0 ===

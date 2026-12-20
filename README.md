@@ -13,7 +13,25 @@ Twenty-nine verified upper-bound improvements (**−224 blocks cumulative** agai
 
 ---
 
-## Exact Lower-Bound Proofs & Fourteen New Exact Covering Numbers (`t = 4, 5, 6, 7, 8`)
+## Exact Lower-Bound Proofs & Twenty New Exact Covering Numbers (`t = 3, 4, 5, 6, 7, 8`)
+
+**Cumulative Lower-Bound Breakthrough (Wave 2 + Wave 3)**: **93 net-new world-record lower bounds**, including **20 brand-new exact covering numbers** spanning **all six dimensions** $`t \in \{3, 4, 5, 6, 7, 8\}`$ and **six infinite families**, strictly beyond both the March 1, 2026 frozen LJCR table and Alfonso Gippini Requeijo (`arXiv:2610.31696`, October 2026; 25 settled values refuting $`L \le 10`$ blocks / exact values $`\le 11`$) together with its complete Schönheim/monotonicity closure.
+
+### Wave 3 Complete (`proofs_lower_bounds/wave3_complete/`) — +31 Net-New Records & +6 Exact Optima (All Six Dimensions $`t = 3 \dots 8`$)
+
+[`proofs_lower_bounds/wave3_complete/`](proofs_lower_bounds/wave3_complete/) adds **31 strictly disjoint net-new world records** beyond Wave 2, including **6 brand-new exact covering numbers** (two jumping $+2$ levels above LJCR) and the first $`t = 3`$ infinite family $`C(5n+2, 3n+1, 3) \ge 10`$ ($`\forall n \ge 2`$):
+
+| Theorem | Regime | Brand-New Exact Optima (6 Total) | Net-New Cells (31 Total) | Sharp Positive Control |
+| :--- | :--- | :--- | :--- | :--- |
+| **W3-1** | $`b=9, t=3`$ (`1651/1000`) | Infinite families $`C(5n+2,3n+1,3) \ge 10`$, $`C(5n,3n,3) \ge 10`$ ($`n \ge 2`$) | **16** (3 direct + 13 cascade across $`t=3\dots 8`$) | `C(41,25,3)=9` ($`41/25`$) |
+| **W3-2** | $`b=10, t=4`$ (pure algebra) | `C(31,21,4) >= 11` (zero-slack $`K_3+K_3`$) | **5** (1 direct + 4 cascade) | `C(13,9,4)=10` ($`13/9`$) |
+| **W3-3** | $`b=11, t=5`$ (`1318/1000` + downsets) | **`C(33,25,5)=12`** ($+2$ jump, 18-year open) | **1** (exact) | `C(26,20,5)=10`, `C(25,19,5)=11` |
+| **W3-4** | $`b=14, t=6`$ (structural + 166-downset) | **`C(27,21,6)=15`** ($+2$ jump) | **3** (1 exact + 2 cascade) | `C(55,43,6)=14` (28.99M 6-sets) |
+| **W3-5** | $`b=15, t=7`$ (`3K3` + `K3+3K1`) | **`C(21,17,7)=16`**, **`C(27,22,7)=16`** | **4** (2 exact + 1 direct + 1 cascade) | `C(33,27,7)=15` (4.27M 7-sets) |
+| **W3-6** | $`b=17, t=8`$ (TB-seeded `C(23,19,7)>=14`) | **`C(24,20,8)=18`**, **`C(30,25,8)=18`** | **2** (2 exact at $`t=8`$) | `C(19,16,8)=17` (75,582 8-sets) |
+
+- **Independent Verification (8/8 PASS + Bit-for-Bit C++ Reproduction in ~25s)**: All 4 new C++14 provers reproduce node-for-node; all 7 explicit 1-based positive controls pass 100% coverage in both `verify_all_wave3.py` and standalone C++ `verify_cover.cpp`.
+- Full paper: [`PROOF_THEOREMS_WAVE3.md`](proofs_lower_bounds/wave3_complete/PROOF_THEOREMS_WAVE3.md) · Overview: [`wave3_complete/README.md`](proofs_lower_bounds/wave3_complete/README.md) · One-click verifier (8 checks): [`verify_all_wave3.py`](proofs_lower_bounds/wave3_complete/verify_all_wave3.py) · 31-cell table: [`results_table.tsv`](proofs_lower_bounds/wave3_complete/results_table.tsv) · Source provers (5 C++14 files): [`src/`](proofs_lower_bounds/wave3_complete/src/) · Checksums: [`wave3_complete/SHA256SUMS.txt`](proofs_lower_bounds/wave3_complete/SHA256SUMS.txt)
 
 ### Wave 2 Complete (`proofs_lower_bounds/wave2_complete/`) — 14 Exact Optima & 62 Net-New World Records
 
