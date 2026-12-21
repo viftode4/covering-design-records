@@ -3,8 +3,11 @@
 // ============================================================================
 // Uses the exact order-96 automorphism group of Case1A's base triple
 //   E1={0,1,2,3}, E2={0,4,5,6}, E3={1,4,7,8}
-// Since W = (3,3,3,3,3,3,3,3,3, 6, 6) certifies LP <= 39/27 = 13/9 = 1.444444 < P/Q,
-// every surviving family in Case1A (for P/Q > 13/9) must contain at least one of the 102
+// Note E1 u E2 u E3 = {0..8} has size 9, so the r=4 union bound |U4| <= 10 forbids ANY
+// allowed edge (4-set, 3-set, or pair) from containing BOTH {9, 10}. Hence if no 4-set
+// touches {9, 10}, every allowed edge has weight <= 12 (comp_W >= 27) under
+// W = (3,3,3,3,3,3,3,3,3, 6, 6) (S = 39), certifying LP <= 39/27 = 13/9 = 1.444444 < P/Q.
+// Therefore every surviving family in Case1A (for P/Q > 13/9) must contain at least one of the 102
 // valid 4-sets touching vertex 9 or 10. Under the order-96 automorphism group of {E1,E2,E3},
 // those 102 edges partition into EXACTLY 5 orbits (12 + 2 + 24 + 48 + 16 = 102):
 //   Orbit 1 (size  2): (0, 1, 4, 9)

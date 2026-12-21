@@ -9,9 +9,9 @@ Verifies ALL 5 pillars independently from first principles (zero external lemmas
       C(21,14,3) >= 7).
   [3] Validation of all survivors from prove_b11_t4 (1481/1000 empty; 1478/1000 yields 10 isomorphic copies
       of the unique 66-edge PG(2,2)-complement hypergraph with exact LP = 37/25 = 1.48).
-  [4] Positive Control: Explicit construction and brute-force C(v,4) verification of 11-block coverings
-      for C(37, 25, 4) = 11 (all 66,045 4-subsets) and C(25, 17, 4) = 11 (all 12,650 4-subsets),
-      saved in canonical 1-based CoveringRepository format.
+  [4] Positive Control (Read-Only): Brute-force C(v,4) verification of the archived 11-block coverings
+      positive_control_C_37_25_4_b11.txt (all 66,045 4-subsets) and
+      positive_control_C_25_17_4_b11.txt (all 12,650 4-subsets) in canonical 1-based format.
   [5] Negative Control / Exact Integer MILP Exclusion: For every survivor in 1478/1000, confirms
       EXACT integer max_v < target_v for k in {16, 18, 20, 22, 23, 24}, proving:
         - C(24,16,4) = 12, C(27,18,4) = 12, C(34,23,4) = 12, C(36,24,4) = 12 (4 exact optima)
@@ -20,6 +20,7 @@ Verifies ALL 5 pillars independently from first principles (zero external lemmas
       LJCR 2026 AND arXiv:2610.31696 (27 net-new cells total).
 """
 
+import hashlib
 import itertools
 import json
 import math
@@ -28,7 +29,7 @@ import sys
 from fractions import Fraction
 
 import numpy as np
-from scipy.optimize import Bounds, LinearConstraint, milp
+from scipy.optimize import Bounds, LinearConstraint, linprog, milp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -183,38 +184,25 @@ def check_3_4_5_survivors_and_controls():
         assert min_comp == 25
     print(f"  [PASS] All {len(uniq1478)} distinct survivors independently verified valid (r=1..4) and certified LP <= 37/25 = 1.48 via exact integer dual W in {{3,4}}^11.")
 
-    print("\n=== [CHECK 4] Positive Control: Explicit 11-Block Coverings C(37,25,4)=11 & C(25,17,4)=11 ===")
-    f0 = list(uniq1478[0])
-    cols = [0x7FF ^ e for e in ([0] + sing + f0)]
-    n = len(cols)
-    A = np.array([[1.0 if ((c >> r) & 1) else 0.0 for c in cols] for r in range(11)], dtype=float)
-
+    print("\n=== [CHECK 4] Positive Control (Read-Only): Verify Archived 11-Block Coverings ===")
     for (v_exp, k_exp, fname) in [
         (37, 25, "positive_control_C_37_25_4_b11.txt"),
         (25, 17, "positive_control_C_25_17_4_b11.txt"),
     ]:
-        rm = milp(c=-np.ones(n), integrality=np.ones(n), bounds=Bounds(0, k_exp),
-                  constraints=LinearConstraint(A, -np.inf, float(k_exp)))
-        assert rm.status == 0
-        v_opt = int(round(-rm.fun))
-        assert v_opt == v_exp
-        pts = [cols[i] for i, m in enumerate(rm.x) for _ in range(int(round(m)))]
-        assert len(pts) == v_exp
-        # Pad any block smaller than k_exp (e.g., for C(25,17,4) one block has 16 pts -> add 1 distinct point)
+        in_p = os.path.join(HERE, fname)
+        assert os.path.exists(in_p), f"Missing archived positive control: {fname}"
         blocks = []
-        for r in range(11):
-            blk = [p + 1 for p in range(v_exp) if (pts[p] >> r) & 1]
-            # Pad to exact size k_exp if needed (only improves coverage!)
-            for cand_p in range(1, v_exp + 1):
-                if len(blk) == k_exp:
-                    break
-                if cand_p not in blk:
-                    blk.append(cand_p)
-            blk.sort()
-            assert len(blk) == k_exp
-            blocks.append(blk)
-        blocks.sort()
-        # Brute-force verify ALL C(v_exp, 4) 4-subsets directly against the 1-based blocks!
+        with open(in_p, "r", encoding="utf-8") as f:
+            for line in f:
+                s = line.strip()
+                if not s:
+                    continue
+                blk = [int(x) for x in s.split()]
+                assert len(blk) == k_exp and len(set(blk)) == k_exp
+                assert min(blk) >= 1 and max(blk) <= v_exp
+                blocks.append(blk)
+        assert len(blocks) == 11
+        # Brute-force verify ALL C(v_exp, 4) 4-subsets directly against the archived 1-based blocks!
         b_masks = [sum(1 << (x - 1) for x in blk) for blk in blocks]
         total_4 = 0
         uncov = 0
@@ -223,12 +211,8 @@ def check_3_4_5_survivors_and_controls():
             m4 = (1 << a) | (1 << b) | (1 << c) | (1 << d)
             if not any((bm & m4) == m4 for bm in b_masks):
                 uncov += 1
-        assert uncov == 0
-        out_p = os.path.join(HERE, fname)
-        with open(out_p, "w", newline="\n") as out:
-            for blk in blocks:
-                out.write(" ".join(str(x) for x in blk) + "\n")
-        print(f"  [PASS] {fname}: C({v_exp},{k_exp},4) b=11 verified 100% ({total_4}/{total_4} 4-subsets covered, 0 uncovered).")
+        assert uncov == 0 and total_4 == math.comb(v_exp, 4)
+        print(f"  [PASS] {fname}: C({v_exp},{k_exp},4) b=11 read-only verified 100% ({total_4}/{total_4} 4-subsets covered, 0 uncovered).")
 
     print("\n=== [CHECK 5] Exact Integer MILP Exclusion on ALL Survivors for Direct Targets ===")
     targets = [
@@ -310,36 +294,50 @@ def check_3_4_5_survivors_and_controls():
                     "source": "DIRECT" if (vv, kk, tt) in direct_set else "SCHONHEIM_CASCADE",
                 })
 
+        # Strictly READ-ONLY comparison against archived results_table.tsv and results_summary.json
         tsv_path = os.path.join(HERE, "results_table.tsv")
-        with open(tsv_path, "w", newline="\n") as tf:
-            tf.write("parameter\tv\tk\tt\told_lb\tnew_lb\tdelta\tknown_ub\tstatus\tsource\n")
-            for r in rows:
-                tf.write(
-                    f"{r['parameter']}\t{r['v']}\t{r['k']}\t{r['t']}\t"
-                    f"{r['old_lb']}\t{r['new_lb']}\t+{r['delta']}\t{r['known_ub']}\t"
-                    f"{r['status']}\t{r['source']}\n"
-                )
+        arch_rows = []
+        with open(tsv_path, "r", encoding="utf-8") as tf:
+            hdr = tf.readline().strip().split("\t")
+            for line in tf:
+                if line.strip():
+                    arch_rows.append(dict(zip(hdr, line.strip().split("\t"))))
+        assert len(arch_rows) == len(rows), f"Row count mismatch: archived {len(arch_rows)} != recomputed {len(rows)}"
+        for ar, rr in zip(arch_rows, rows):
+            assert (ar["parameter"], int(ar["v"]), int(ar["k"]), int(ar["t"]),
+                    int(ar["old_lb"]), int(ar["new_lb"]), int(ar["known_ub"]),
+                    ar["status"], ar["source"]) == (
+                rr["parameter"], rr["v"], rr["k"], rr["t"],
+                rr["old_lb"], rr["new_lb"], rr["known_ub"],
+                rr["status"], rr["source"]
+            )
         json_path = os.path.join(HERE, "results_summary.json")
+        arch_summary = json.load(open(json_path, "r", encoding="utf-8"))
         n_exact = sum(1 for r in rows if r["status"] == "EXACT")
-        summary = {
-            "theorem": "Sharp fractional threshold 37/25 for C(v,k,4)<=11 (d_min>=7) and exact covering numbers",
-            "direct_exact_optima": [r["parameter"] for r in rows if r["status"] == "EXACT"],
-            "total_net_new_cells": len(rows),
-            "exact_optima_count": n_exact,
-            "improved_lb_count": len(rows) - n_exact,
-            "infinite_exact_families": [
-                "C(9m, 6m, 4) = 12 for all m >= 1",
-                "C(12m, 8m, 4) = 12 for all m >= 1",
-                "C(3n, 2n, 4) >= 12 for all n >= 4",
-                "C(v, k, 4) >= 12 for all k >= 4 with v/k >= 3/2",
-            ],
-            "cells": rows,
-        }
-        with open(json_path, "w", encoding="utf-8", newline="\n") as jf:
-            json.dump(summary, jf, indent=2)
-        print(f"  [PASS] Wrote {tsv_path} and {json_path}: {n_exact} EXACT OPTIMA + {len(rows)-n_exact} IMPROVED LBs = {len(rows)} TOTAL NET-NEW CELLS!")
+        assert arch_summary["total_net_new_cells"] == len(rows)
+        assert arch_summary["exact_optima_count"] == n_exact
+        assert arch_summary["improved_lb_count"] == len(rows) - n_exact
+        print(f"  [PASS] Read-only verified {tsv_path} and {json_path}: EXACT MATCH ({n_exact} EXACT OPTIMA + {len(rows)-n_exact} IMPROVED LBs = {len(rows)} TOTAL NET-NEW CELLS!).")
     else:
-        print("  [SKIP] ljcr_coverdata_2026.json not found in parent directory; skipped optional cascade table generation.")
+        print("  [SKIP] ljcr_coverdata_2026.json not found in parent directory; skipped optional baseline recomputation.")
+
+    mf = os.path.join(HERE, "SHA256SUMS.txt")
+    if os.path.exists(mf):
+        print("\n=== [CHECK 7] SHA-256 Manifest Verification ===")
+        checked = 0
+        with open(mf, "r", encoding="utf-8") as f:
+            for line in f:
+                s = line.strip()
+                if not s:
+                    continue
+                digest, rel = s.split(None, 1)
+                rel = rel.lstrip("*")
+                fp = os.path.join(HERE, rel)
+                assert os.path.exists(fp), f"Missing file in manifest: {rel}"
+                got = hashlib.sha256(open(fp, "rb").read()).hexdigest()
+                assert got == digest, f"SHA-256 mismatch for {rel}"
+                checked += 1
+        print(f"  [PASS] All {checked} files match SHA256SUMS.txt byte-for-byte.")
 
     print("\nALL INDEPENDENT CHECKS PASSED 100%!")
 

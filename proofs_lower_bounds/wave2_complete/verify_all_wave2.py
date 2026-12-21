@@ -24,6 +24,7 @@ import json
 import math
 import os
 import sys
+from fractions import Fraction
 import numpy as np
 from scipy.optimize import linprog, milp, LinearConstraint, Bounds
 
@@ -73,6 +74,22 @@ def build_tutte_berge_maximal_graphs(n, nu_max):
             classes.append((s, p, edges))
     return classes
 
+def certify_exact_integer_dual(n, all_sets, w_raw):
+    """Extract and strictly certify a zero-float integer dual W in Z_{>=0}^n via Fraction(S, min_comp)."""
+    best = None
+    for D in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 24, 30, 60, 100, 1000, 10000, 1000000):
+        W = [max(0, int(round(D * x))) for x in w_raw]
+        S = sum(W)
+        if S <= 0:
+            continue
+        mc = min(S - sum(W[i] for i in e) for e in all_sets)
+        if mc > 0:
+            fr = Fraction(S, mc)
+            if best is None or fr < best:
+                best = fr
+    assert best is not None, "Failed to certify exact integer dual!"
+    return best
+
 def solve_graph_lp_milp(n, edges, k_list=()):
     all_sets = [()] + [(i,) for i in range(n)] + list(edges)
     m = len(all_sets)
@@ -83,14 +100,14 @@ def solve_graph_lp_milp(n, edges, k_list=()):
                 A[i, j] = 1.0
     res = linprog(-np.ones(m), A_ub=A, b_ub=np.ones(n), bounds=(0, None), method="highs")
     assert res.status == 0
-    lp = -res.fun
+    exact_lp = certify_exact_integer_dual(n, all_sets, np.maximum(0.0, -res.ineqlin.marginals))
     mvals = {}
     for k in k_list:
         rm = milp(-np.ones(m), integrality=np.ones(m), bounds=Bounds(0, 2 * k),
                   constraints=LinearConstraint(A, -np.inf, np.full(n, float(k))))
         assert rm.status == 0
         mvals[k] = int(round(-rm.fun))
-    return lp, mvals
+    return exact_lp, mvals
 
 def verify_covering_file(rel_path, v, k, t, b_expect, exact_bruteforce=True):
     full_path = os.path.join(HERE, rel_path)
@@ -162,14 +179,14 @@ def check_1_b11_t4():
     # Verify K3+K3 is the unique maximal PM-free graph with LP = 3/2 (all others <= 7/5)
     # Using Tutte-Berge n=6, nu<=2: odd(G-S) - s >= 2
     tb6 = build_tutte_berge_maximal_graphs(6, 2)
-    max_other_lp = 0.0
+    max_other_lp = Fraction(0, 1)
     for s, p, es in tb6:
         lp, _ = solve_graph_lp_milp(6, es)
         if p == (3, 3) and s == 0:
-            assert abs(lp - 1.5) < 1e-9
+            assert lp == Fraction(3, 2)
         else:
             max_other_lp = max(max_other_lp, lp)
-    assert abs(max_other_lp - 1.4) < 1e-9, f"Unexpected max_other_lp={max_other_lp}"
+    assert max_other_lp == Fraction(7, 5), f"Unexpected max_other_lp={max_other_lp}"
     # Verify exact parity lemma for a=3,4,5 (C(21,14,3)>=7, C(27,18,3)>=7, C(33,22,3)>=7)
     for a in (3, 4, 5):
         v3, k3 = 6 * a + 3, 4 * a + 2
@@ -218,26 +235,69 @@ def check_1_b11_t4():
     direct_t4 = [(22,15),(24,16),(27,18),(28,19),(30,20),(33,22),(34,23),(35,23),(36,24)]
     max_by_k = {k: 0 for _, k in direct_t4}
     pg_count = 0
+    fp_max_lp = Fraction(0, 1)
     for fam in uniq1466:
-        cols = [0x7FF ^ e for e in ([0] + sing11 + list(fam))]
+        all_e = [0] + sing11 + list(fam)
+        all_sets = [tuple(i for i in range(11) if (e >> i) & 1) for e in all_e]
+        cols = [0x7FF ^ e for e in all_e]
         n = len(cols)
         A = np.array([[1.0 if ((c >> r) & 1) else 0.0 for c in cols] for r in range(11)], dtype=float)
         rlp = linprog(-np.ones(n), A_ub=A, b_ub=np.ones(11), bounds=(0, None), method="highs")
-        lp = -rlp.fun
-        assert lp <= 37.0 / 25.0 + 1e-9
-        if lp > 1.466:
-            assert abs(lp - 37.0 / 25.0) < 1e-9 and len(fam) == 66
+        assert rlp.status == 0
+        exact_lp = certify_exact_integer_dual(11, all_sets, np.maximum(0.0, -rlp.ineqlin.marginals))
+        assert exact_lp <= Fraction(37, 25)
+        if exact_lp > Fraction(1466, 1000):
+            # Explicitly verify exact integer dual W in {3,4}^11 on PG(2,2)-comp + K4
+            supp4 = 0
+            for e in fam:
+                if bin(e).count("1") == 4:
+                    supp4 |= e
+            assert bin(supp4).count("1") == 7 and len(fam) == 66
+            W_pg = [3 if ((supp4 >> i) & 1) else 4 for i in range(11)]
+            assert sum(W_pg) == 37 and min(37 - sum(W_pg[i] for i in e) for e in all_sets) == 25
+            assert exact_lp == Fraction(37, 25)
             pg_count += 1
+        else:
+            assert exact_lp <= Fraction(19, 13) < Fraction(1466, 1000)
+            fp_max_lp = max(fp_max_lp, exact_lp)
         for k in max_by_k:
             rm = milp(-np.ones(n), integrality=np.ones(n), bounds=Bounds(0, 2 * k),
                       constraints=LinearConstraint(A, -np.inf, np.full(11, float(k))))
             max_by_k[k] = max(max_by_k[k], int(round(-rm.fun)))
-    assert pg_count == 10
+    assert pg_count == 10 and fp_max_lp == Fraction(19, 13)
+    # Zero-MILP pure integer two-side verification on H* for ALL 9 direct targets
+    z_types = [(4,4),(5,4),(6,4),(7,2),(7,3),(7,4)]  # all (c_F, c_K) outside Fano-comp 4-sets & K4-triples
     for v, k in direct_t4:
+        sols_hstar = []
+        slack_tot = 37 * k - 25 * v
+        for A_cnt in range(v + 1):
+            for B_cnt in range(v - A_cnt + 1):
+                Z_cnt = v - A_cnt - B_cnt
+                if Z_cnt > slack_tot: continue
+                # Max possible (sum c_F, sum c_K) is bounded below by min c_F=4, min c_K=2
+                def has_z(idx, rem_z, cur_f, cur_k, cur_s):
+                    if cur_s > slack_tot or 3 * A_cnt + 7 * B_cnt + cur_f > 7 * k or 4 * A_cnt + B_cnt + cur_k > 4 * k:
+                        return False
+                    if rem_z == 0:
+                        return True
+                    if idx == len(z_types):
+                        return False
+                    cf, ck = z_types[idx]
+                    ds = 3 * cf + 4 * ck - 25
+                    for m in range(rem_z + 1):
+                        if has_z(idx + 1, rem_z - m, cur_f + m * cf, cur_k + m * ck, cur_s + m * ds):
+                            return True
+                    return False
+                if has_z(0, Z_cnt, 0, 0, 0):
+                    sols_hstar.append((A_cnt, B_cnt, Z_cnt))
+        if (v, k) == (28, 19):
+            assert sols_hstar == [(15, 12, 1), (16, 12, 0)]  # both eliminated by Fano-line parity 3*9=27 odd!
+        else:
+            assert sols_hstar == [], f"Unexpected H* integer sol for {(v,k)}: {sols_hstar}"
         assert max_by_k[k] < v, f"MILP failed to exclude C({v},{k},4): max_v={max_by_k[k]}"
         assert schonheim(v - 2, k - 2, 2) >= 4 and schonheim(v - 3, k - 3, 1) >= 2
         assert schonheim(v - 1, k - 1, 3) >= 7 or (v, k) in ((22,15),(28,19),(34,23))
-    print(f"  [PASS] 1481/1000: 0 surv; 1466/1000: {pg_count} PG(2,2)-comp (LP=37/25) + 3 false pos; ALL 9 targets excluded by exact MILP.")
+    print(f"  [PASS] 1481/1000: 0 surv; 1466/1000: {pg_count} PG(2,2)-comp (exact 37/25) + 3 false pos (exact <= {fp_max_lp}); ALL 9 targets excluded by zero-MILP integer+Fano parity & MILP.")
 
     # 1d. Positive controls
     c37 = verify_covering_file("positive_controls/positive_control_C_37_25_4_b11.txt", 37, 25, 4, 11, True)
@@ -249,41 +309,45 @@ def check_2_b11_t5():
     # 2a. Lemma 2.1: Tutte-Berge n=7, nu<=2 -> 4 maximal classes
     tb7 = build_tutte_berge_maximal_graphs(7, 2)
     assert len(tb7) == 4
-    max_lp7 = 0.0
+    max_lp7 = Fraction(0, 1)
     max_v21 = 0
     for s, p, es in tb7:
         lp, mv = solve_graph_lp_milp(7, es, [21])
         max_lp7 = max(max_lp7, lp)
         max_v21 = max(max_v21, mv[21])
-    assert abs(max_lp7 - 4.0 / 3.0) < 1e-9
+    assert max_lp7 == Fraction(4, 3)
     assert max_v21 == 27 < 28
-    print(f"  [PASS] Lemma 2.1: All 4 Tutte-Berge n=7 nu<=2 classes have max LP = 4/3, MILP(k=21) = {max_v21} < 28 => C(28,21,4)>=8.")
+    print(f"  [PASS] Lemma 2.1: All 4 Tutte-Berge n=7 nu<=2 classes certified exact integer dual max LP = {max_lp7}, MILP(k=21) = {max_v21} < 28 => C(28,21,4)>=8.")
 
     # 2b. Verify subproblem Schonheim bounds for all 5 direct targets
     direct_t5 = [(24,18),(28,21),(29,22),(31,23),(32,24)]
     for v, k in direct_t5:
         assert schonheim(v - 2, k - 2, 3) >= 5 and schonheim(v - 3, k - 3, 2) >= 3 and schonheim(v - 4, k - 4, 1) >= 2
-        assert (v - 1) / (k - 1) > 4.0 / 3.0 + 1e-12 or (v, k) == (29, 22)
+        assert Fraction(v - 1, k - 1) > Fraction(4, 3) or (v, k) == (29, 22)
 
-    # 2c. Audit survivors at 1333/1000 (0 survivors) and 1318/1000 (15 false positives, max LP < 25/19)
+    # 2c. Audit survivors at 1333/1000 (0 survivors) and 1318/1000 (15 false positives, exact integer duals <= 101/77 < 25/19)
     s1333 = load_survivors("survivors/surv_b11_t5_1333.txt")
     assert len(s1333) == 0
     s1318 = load_survivors("survivors/surv_b11_t5_1318.txt")
     assert len(s1318) == 15
     sing11 = [1 << i for i in range(11)]
-    max_lp_1318 = 0.0
+    max_lp_1318 = Fraction(0, 1)
     max_v22 = 0
     for fam in set(s1318):
-        cols = [0x7FF ^ e for e in ([0] + sing11 + list(fam))]
+        all_e = [0] + sing11 + list(fam)
+        all_sets = [tuple(i for i in range(11) if (e >> i) & 1) for e in all_e]
+        cols = [0x7FF ^ e for e in all_e]
         n = len(cols)
         A = np.array([[1.0 if ((c >> r) & 1) else 0.0 for c in cols] for r in range(11)], dtype=float)
         rlp = linprog(-np.ones(n), A_ub=A, b_ub=np.ones(11), bounds=(0, None), method="highs")
-        max_lp_1318 = max(max_lp_1318, -rlp.fun)
+        assert rlp.status == 0
+        exact_lp = certify_exact_integer_dual(11, all_sets, np.maximum(0.0, -rlp.ineqlin.marginals))
+        max_lp_1318 = max(max_lp_1318, exact_lp)
         rm = milp(-np.ones(n), integrality=np.ones(n), bounds=Bounds(0, 44),
                   constraints=LinearConstraint(A, -np.inf, np.full(11, 22.0)))
         max_v22 = max(max_v22, int(round(-rm.fun)))
-    assert max_lp_1318 < 25.0 / 19.0 - 1e-6 and max_v22 <= 28 < 29
-    print(f"  [PASS] 1333/1000: 0 surv; 1318/1000: 15 false pos, max LP={max_lp_1318:.6f} < 25/19, MILP(k=22)={max_v22} < 29.")
+    assert max_lp_1318 <= Fraction(101, 77) < Fraction(25, 19) < Fraction(1318, 1000) and max_v22 <= 28 < 29
+    print(f"  [PASS] 1333/1000: 0 surv; 1318/1000: 15 false pos, exact integer dual max={max_lp_1318} < 25/19, MILP(k=22)={max_v22} < 29.")
 
     # 2d. Positive control C(25,19,5)=11
     c25 = verify_covering_file("positive_controls/positive_control_C_25_19_5_b11.txt", 25, 19, 5, 11, True)
@@ -291,20 +355,25 @@ def check_2_b11_t5():
 
 def check_3_b13_t6():
     print("\n[CHECK 3] Theorem 3: b=13, t=6 (C(28,22,6)=14 & C(24,19,6)=14)")
-    # 3a. Lemma 3.1: b=6, t=4, nu<=1 -> Star & K3 => max LP = 9/7 < 22/17, 26/20
+    # 3a. Lemma 3.1: b=6, t=4, nu<=1 -> Star & K3 => exact integer dual max LP = 9/7 < 22/17, 26/20
     tb6_1 = build_tutte_berge_maximal_graphs(6, 1)
     assert len(tb6_1) == 2
     max_lp61 = max(solve_graph_lp_milp(6, es)[0] for _, _, es in tb6_1)
-    assert abs(max_lp61 - 9.0 / 7.0) < 1e-9
-    assert 22 / 17 > 9 / 7 and 26 / 20 > 9 / 7
+    assert max_lp61 == Fraction(9, 7)
+    assert Fraction(22, 17) > Fraction(9, 7) and Fraction(26, 20) > Fraction(9, 7)
     # 3b. Lemma 3.2: b=8, t=5, |E|<=1 => LP <= 8/7 < 27/21 => C(27,21,5) >= 9
-    assert 27 / 21 > 8 / 7
-    # 3c. Lemma 3.3: b=9, t=5, nu<=3 -> all 7 Tutte-Berge classes on [9], MILP(k=18) <= 22 < 23 => C(23,18,5) >= 10
+    assert Fraction(27, 21) > Fraction(8, 7)
+    # 3c. Lemma 3.3: b=9, t=5, nu<=3 -> all 7 Tutte-Berge classes on [9], 6/7 exact integer dual <= 5/4 < 23/18, MILP(k=18) <= 22 < 23
     tb9_3 = build_tutte_berge_maximal_graphs(9, 3)
     assert len(tb9_3) == 7
-    max_v18 = max(solve_graph_lp_milp(9, es, [18])[1][18] for _, _, es in tb9_3)
+    max_v18 = 0
+    for s, p, es in tb9_3:
+        lp, mv = solve_graph_lp_milp(9, es, [18])
+        if not (s == 0 and p == (3, 3, 3)):
+            assert lp <= Fraction(5, 4) < Fraction(23, 18)
+        max_v18 = max(max_v18, mv[18])
     assert max_v18 == 22 < 23
-    print(f"  [PASS] Lemmas 3.1-3.3: C(22,17,4)>=7, C(26,20,4)>=7, C(27,21,5)>=9, C(23,18,5)>=10 (7 TB classes, MILP={max_v18}<23).")
+    print(f"  [PASS] Lemmas 3.1-3.3: C(22,17,4)>=7, C(26,20,4)>=7, C(27,21,5)>=9, C(23,18,5)>=10 (7 TB classes, exact duals + MILP={max_v18}<23).")
 
     # 3d. Lemma 3.4: C(28,22,6) >=1 4-set elimination (7 TB types on R={4..12} + 4,698 count matrices)
     tb9_r = build_tutte_berge_maximal_graphs(9, 3)
@@ -318,9 +387,11 @@ def check_3_b13_t6():
                 if len(in_r) <= 1 or (len(in_r) == 2 and in_r in gr):
                     edges.append(e)
         lp, _ = solve_graph_lp_milp(13, edges)
-        if lp >= 28.0 / 22.0 - 1e-9:
+        if lp >= Fraction(28, 22):
             surv_tb.append((s, p, lp))
-    assert len(surv_tb) == 1 and surv_tb[0][:2] == (0, (3, 3, 3)) and abs(surv_tb[0][2] - 9.0 / 7.0) < 1e-9
+        else:
+            assert lp <= Fraction(5, 4) < Fraction(28, 22)
+    assert len(surv_tb) == 1 and surv_tb[0] == (0, (3, 3, 3), Fraction(9, 7))
     # Exact tie 9*22 = 198 = 9 + 27*7; check all 4,698 3x4 count matrices for zero extra 4-sets
     cols = [(a, b, 5 - a - b) for a in range(6) for b in range(6 - a)]
     checked = 0
@@ -353,11 +424,11 @@ def check_3_b13_t6():
 
 def check_4_b14_t7():
     print("\n[CHECK 4] Theorem 4: b=14, t=7 -> t=8 (C(22,18,7)=15 & C(23,19,8)=19)")
-    # 4a. Lemma 4.1: Tutte-Berge n=10, nu<=3 -> all 7 maximal classes have LP <= 11/9 < 21/17
+    # 4a. Lemma 4.1: Tutte-Berge n=10, nu<=3 -> all 7 maximal classes certified exact integer dual LP <= 11/9 < 21/17
     tb10 = build_tutte_berge_maximal_graphs(10, 3)
     assert len(tb10) == 7
     max_lp10 = max(solve_graph_lp_milp(10, es)[0] for _, _, es in tb10)
-    assert abs(max_lp10 - 11.0 / 9.0) < 1e-9 and 21.0 / 17.0 > 11.0 / 9.0 + 1e-9
+    assert max_lp10 == Fraction(11, 9) and Fraction(21, 17) > Fraction(11, 9)
     # 4b. Pure Schonheim r=2..7 for C(22,18,7)
     assert [schonheim(22 - r, 18 - r, 7 - r) for r in range(2, 8)] == [8, 6, 4, 3, 2, 1]
     # 4c. Arithmetic checks for T1 & T3 (11*18 = 198 < 202 = 11+11+20*9) and exact tie for T2 (10*18 = 180 = 10+10+20*8)

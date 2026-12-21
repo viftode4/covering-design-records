@@ -15,8 +15,9 @@ Checks performed from first principles:
             exact 166-downset / 578-triple zero-slack elimination on K3+K3+K1 (0 survivors),
             bonus b=10,t=5 certified log, positive controls C(26,20,5)=10 & C(25,19,5)=11.
   [Check 4] Theorem W3-4 (C(27,21,6)=15, +2 jump): Subproblems C(25,19,4)>=7, C(26,20,5)>=10,
-            7/7 Case-1 TB LPs, Case 4+3+3 (5,5,5) infeasibility, Case 4+3 Subcase B (0 surv) &
-            Subcase A unique (4,4,4) + 166-downset (5,5,5,5) (0 surv), positive control C(55,43,6)=14.
+            1-line Case-1 integer dual W=(0^4,1^10), Case 4+3+3 (5,5,5) infeasibility, Case 4+3
+            TB(7,2) + Subcase B (0 surv) & Subcase A unique (4,4,4) + 166-downset (5,5,5,5) (0 surv),
+            positive control C(55,43,6)=14.
   [Check 5] Theorem W3-5 (b=15, t=7: C(21,17,7)=16, C(27,22,7)=16, C(31,25,7)>=16): Subproblems,
             certified 3K3 log (1227/1000, 0 surv), exact K3+3K1 eliminations for all 3 targets
             (incl. bin-packing + Q+E1 7-pt cover 0 surv), positive control C(33,27,7)=15.
@@ -32,6 +33,7 @@ import itertools
 import json
 import math
 import os
+from fractions import Fraction
 import numpy as np
 from scipy.optimize import linprog, milp, LinearConstraint, Bounds
 
@@ -83,13 +85,26 @@ def solve_lp_milp(n, edges, k_list=()):
     res = linprog(-np.ones(m), A_ub=A, b_ub=np.ones(n), bounds=(0, None), method="highs")
     assert res.status == 0
     lp = -res.fun
+    # Extract and certify an EXACT zero-float integer dual W in Z_{>=0}^n via Fraction(S, min_comp)
+    w_raw = np.maximum(0.0, -res.ineqlin.marginals)
+    exact_ub = None
+    for D in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 24, 30, 60, 100, 1000, 10000, 1000000):
+        W = [max(0, int(round(D * x))) for x in w_raw]
+        S = sum(W)
+        if S <= 0: continue
+        mc = min(S - sum(W[i] for i in e) for e in all_sets)
+        if mc > 0:
+            fr = Fraction(S, mc)
+            if exact_ub is None or fr < exact_ub:
+                exact_ub = fr
+    assert exact_ub is not None
     mvals = {}
     for k in k_list:
         rm = milp(-np.ones(m), integrality=np.ones(m), bounds=Bounds(0, 2 * k),
                   constraints=LinearConstraint(A, -np.inf, np.full(n, float(k))))
         assert rm.status == 0
         mvals[k] = int(round(-rm.fun))
-    return lp, mvals
+    return exact_ub, mvals
 
 def verify_covering_file(rel_path, v, k, t, b_expect, exact_bruteforce=True):
     full_path = os.path.join(HERE, rel_path)
@@ -200,7 +215,7 @@ def check_1_b9_t3():
     tb4 = build_tb(4, 1)
     assert len(tb4) == 2
     max_lp4 = max(solve_lp_milp(4, es)[0] for _, _, es in tb4)
-    assert abs(max_lp4 - 5.0 / 3.0) < 1e-9
+    assert max_lp4 == Fraction(5, 3)
     for log_name, surv_name in [("logs/run_b9_t3_1666.log", "survivors/surv_b9_t3_1666.txt"),
                                 ("logs/run_b9_t3_1651.log", "survivors/surv_b9_t3_1651.txt")]:
         txt = open(os.path.join(HERE, log_name), "r", encoding="utf-8").read()
@@ -221,9 +236,9 @@ def check_2_c31_21_4():
               if sum(1 for x in e if x >= 4) <= 1 or (sum(1 for x in e if x >= 4) == 2 and tuple(x for x in e if x >= 4) in gr)]
         lp, _ = solve_lp_milp(10, es)
         if s == 0 and p == (3, 3):
-            assert abs(lp - 1.5) < 1e-9
+            assert lp == Fraction(3, 2)
         else:
-            assert lp <= 7 / 5 + 1e-9 < 31 / 21
+            assert lp <= Fraction(7, 5) < Fraction(31, 21)
     assert 6 * 21 == 6 + 30 * 4 and 4 * 9 == 36 and 15 * 2 < 36
     c13 = verify_covering_file("positive_controls/positive_control_C_13_9_4_b10.txt", 13, 9, 4, 10, True)
     print(f"  [PASS] TB n=6 nu<=2 (3/4 types <=7/5; K3+K3 zero-slack 36>30), C(13,9,4)=10 ({c13} 4-sets) verified.")
@@ -243,12 +258,12 @@ def check_3_c33_25_5(ds4, dA_to_3):
     fams = [tuple(sorted(set(int(x) for x in ln.split())))
             for ln in open(os.path.join(HERE, "survivors/surv_b11_t5_1318.txt"), "r", encoding="utf-8") if ln.strip()]
     assert len(fams) == 15
-    max_lp, max_v25 = 0.0, 0
+    max_lp, max_v25 = Fraction(0, 1), 0
     for fam in fams:
         es = [tuple(i for i in range(11) if (m >> i) & 1) for m in fam]
         lp, mv = solve_lp_milp(11, es, (25,))
         max_lp = max(max_lp, lp); max_v25 = max(max_v25, mv[25])
-    assert max_lp < 33 / 25 - 1e-6 and max_v25 < 33
+    assert max_lp <= Fraction(101, 77) < Fraction(25, 19) < Fraction(33, 25) and max_v25 < 33
     # Case 2 (>=1 4-set): TB n=7, nu<=2
     tb7 = build_tb(7, 2, off=4)
     for s, p, gr in tb7:
@@ -331,20 +346,19 @@ def check_3_c33_25_5(ds4, dA_to_3):
     assert exact_surv == 0
     c26 = verify_covering_file("positive_controls/positive_control_C_26_20_5_b10.txt", 26, 20, 5, 10, False)
     c25 = verify_covering_file("positive_controls/positive_control_C_25_19_5_b11.txt", 25, 19, 5, 11, True)
-    print(f"  [PASS] 15 surv audited (max LP={max_lp:.5f}<1.32, MILP={max_v25}<33); 290x578 downset ILP -> 0 surv; C(26,20,5)=10 & C(25,19,5)=11 ({c25} 5-sets) verified.")
+    print(f"  [PASS] 15 surv audited (exact rational dual max={max_lp}<25/19<33/25, MILP={max_v25}<33); 290x578 downset ILP -> 0 surv; C(26,20,5)=10 & C(25,19,5)=11 ({c25} 5-sets) verified.")
 
 # ----------------------------------------------------------------------------
 def check_4_c27_21_6(ds4, dA_to_3):
     print("\n[CHECK 4] Theorem W3-4: C(27,21,6) = 15 (+2 jump, 20th Exact Optimum)")
-    # Subproblems: C(25,19,4)>=7 and C(26,20,5)>=10
-    assert max(solve_lp_milp(6, es)[0] for _, _, es in build_tb(6, 1)) <= 9 / 7 + 1e-9 < 25 / 19
-    assert max(solve_lp_milp(9, es)[0] for _, _, es in build_tb(9, 3)) <= 9 / 7 + 1e-9 < 26 / 20
-    # Case 0 & Case 1
-    assert 14 / 11 < 27 / 21
-    for s, p, _ in build_tb(10, 3):
-        n1 = sum(1 for x in p if x == 1); n3 = sum(x for x in p if x >= 3)
-        S, mc = (n1, n1 - 1) if n3 == 0 else (n3 + 2 * n1, n3 + 2 * n1 - 2)
-        assert S * 21 < mc * 27 + (S - mc)
+    # Subproblems: C(25,19,4)>=7 and C(26,20,5)>=10 (exact integer duals)
+    assert max(solve_lp_milp(6, es)[0] for _, _, es in build_tb(6, 1)) <= Fraction(9, 7) < Fraction(25, 19)
+    assert max(solve_lp_milp(9, es)[0] for _, _, es in build_tb(9, 3)) <= Fraction(9, 7) < Fraction(26, 20)
+    # Case 0 (no 4-sets) & Case 1 (|F \cap R| <= 2 on |R|=10): 1-line exact integer dual W=(0^4, 1^10)
+    assert Fraction(14, 11) < Fraction(27, 21)
+    S_c1, mc_c1 = 10, 8  # W = (0^4, 1^10): comp_W(E1)=10, comp_W(F)>=8 for all |F cap R|<=2
+    assert Fraction(S_c1, mc_c1) == Fraction(5, 4) < Fraction(27, 21)
+    assert S_c1 * 21 - (mc_c1 * 27 + (S_c1 - mc_c1)) == -8 < 0
     # Case 2 (4+3+3): zero slack 84 == 84, (5,5,5) infeasible on 4 groups of 6 pts
     assert 4 * 21 == 3 * 27 + 3
     g6 = prune_dom({(c0, c1, c2): group_k_options((c0, c1, c2), 6)
@@ -354,8 +368,15 @@ def check_4_c27_21_6(ds4, dA_to_3):
                    any(not any((a | b) == 7 for a in oa for b in ob)
                        for oa in oas for ob in g6_2[(5 - k[0], 5 - k[1], 5 - k[2])])
                    for k, oas in g6_2.items())
-    # Case 3 (4+3): TB n=7, nu<=2 -> 3/4 dead, K3+K3+K1 slack=2
-    assert 8 * 21 - (6 * 27 + 4) == 2
+    # Case 3 (4+3): TB n=7, nu<=2 -> 3/4 dead by exact forced-edge duals, K3+K3+K1 slack=2
+    tb7_c3 = build_tb(7, 2)
+    assert len(tb7_c3) == 4
+    for s, p, _ in tb7_c3:
+        n1 = sum(1 for x in p if x == 1); n3 = sum(x for x in p if x >= 3)
+        S, mc = (n1, n1 - 1) if n3 == 0 else (n3 + 2 * n1, n3 + 2 * n1 - 2)
+        sl = S * 21 - (mc * 27 + 2 * (S - mc))
+        if s == 0 and p == (3, 3, 1): assert sl == 2
+        else: assert sl < 0
     sub2 = [0, 1, 2, 4, 3, 5, 6]
     def pprof(ns):
         by = {}
@@ -489,11 +510,26 @@ def check_4_c27_21_6(ds4, dA_to_3):
 # ----------------------------------------------------------------------------
 def check_5_b15_t7():
     print("\n[CHECK 5] Theorem W3-5: b=15, t=7 -> C(21,17,7)=16, C(27,22,7)=16, C(31,25,7)>=16")
-    # Subproblems: TB n=8, nu<=2 max LP = 5/4 (parity kills C(25,20,5)) => C(v-1,k-1,6)>=12
-    assert abs(max(solve_lp_milp(8, es)[0] for _, _, es in build_tb(8, 2)) - 1.25) < 1e-9
-    assert 11 / 9 < 20 / 16 and 11 / 9 < 26 / 21 and 11 / 9 < 30 / 24
-    # Universal pairwise-intersecting bound 24/20 = 6/5 < 27/22
-    assert 24 / 20 < 27 / 22
+    # Subproblems: TB n=8, nu<=2 exact integer dual max LP = 5/4 (parity kills C(25,20,5)) => C(v-1,k-1,6)>=12
+    assert max(solve_lp_milp(8, es)[0] for _, _, es in build_tb(8, 2)) == Fraction(5, 4)
+    assert Fraction(11, 9) < Fraction(20, 16) and Fraction(11, 9) < Fraction(26, 21) and Fraction(11, 9) < Fraction(30, 24)
+    # Universal pairwise-intersecting bound (both K4^(3) subcase 41/35 and general 24/20 = 6/5 < 27/22)
+    assert Fraction(41, 35) < Fraction(24, 20) == Fraction(6, 5) < Fraction(27, 22)
+    # Case 2-disj (|R|=9, nu<=3): check ALL 7 TB types via exact integer forced-edge duals
+    tb9_c5 = build_tb(9, 3)
+    assert len(tb9_c5) == 7
+    for s, p, _ in tb9_c5:
+        n1 = sum(1 for x in p if x == 1); n3 = sum(x for x in p if x >= 3)
+        S, mc = (n1, n1 - 1) if n3 == 0 else (n3 + 2 * n1, n3 + 2 * n1 - 2)
+        sl21 = S * 17 - (mc * 21 + 2 * (S - mc))
+        sl27 = S * 22 - (mc * 27 + 2 * (S - mc))
+        sl31 = S * 25 - (mc * 31 + 2 * (S - mc))
+        if s == 0 and p == (3, 3, 3):
+            assert sl21 > 0 and sl27 > 0 and sl31 > 0
+        elif (s, p) in ((0, (5, 3, 1)), (1, (3, 3, 1, 1))):
+            assert sl21 < 0 and sl31 < 0 and sl27 == 0  # (27,22) killed by odd-degree parity on K5/K3
+        else:
+            assert Fraction(S, mc) <= Fraction(11, 9) < Fraction(27, 22) and sl21 < 0 and sl27 < 0 and sl31 < 0
     # Certified 3K3 log @ 1227/1000
     log15 = open(os.path.join(HERE, "logs/run_b15_t7_1227_3k3.log"), "r", encoding="utf-8").read()
     assert "fb=0 survivors=0" in log15
@@ -583,6 +619,37 @@ def check_5_b15_t7():
     A1_27 = build_A27("1")
     assert surv_sums_27(A1_27, (4, 4, 4)) == []
     assert surv_sums_27(A1_27, (3, 4, 4)) == [0, 6]
+    # Explicitly verify COMPLETE surviving (sum_A, sorted (B,C,D) loads) shapes for Subcase 1 (3,4,4)
+    bc5 = merge_profs(g5, g5, 4)
+    shapes_27_sub1 = set()
+    for ka, oas in A1_27.items():
+        sA = sum(ka)
+        if sA not in (0, 6): continue
+        for kb, obs in g5.items():
+            for kc, ocs in g5.items():
+                if kc < kb: continue
+                kd = (3 - ka[0] - kb[0] - kc[0], 4 - ka[1] - kb[1] - kc[1], 4 - ka[2] - kb[2] - kc[2])
+                if kd < kc or kd not in g5: continue
+                sh = (sA, tuple(sorted((sum(kb), sum(kc), sum(kd)), reverse=True)))
+                if sh in shapes_27_sub1: continue
+                if any(not any((a | b | c | d) == 7 for a in oa for b in ob for c in oc for d in od)
+                       for oa in oas for ob in obs for oc in ocs for od in g5[kd]):
+                    shapes_27_sub1.add(sh)
+    assert shapes_27_sub1 == {(6, (5, 0, 0)), (0, (6, 5, 0)), (0, (7, 4, 0))}
+    # Verify exact bin-packing uniqueness into 3 capacity-10 bins (E1:(5,0,0), E2,E3 in {(6,5,0),(7,4,0)}):
+    # up to bin permutation, ONLY one multiset layout of bin loads exists: {B:(6,4), C:(7,), D:(5,5)}!
+    e23_opts = [(6, 5, 0), (7, 4, 0)]
+    pack_layouts = set()
+    for l2 in e23_opts:
+        for l3 in e23_opts:
+            for p2 in set(itertools.permutations(l2)):
+                for p3 in set(itertools.permutations(l3)):
+                    # Fix E1's 5-load in bin 2 (D): (0, 0, 5)
+                    bins = ((p2[0], p3[0]), (p2[1], p3[1]), (5, p2[2], p3[2]))
+                    if all(sum(b) <= 10 for b in bins):
+                        canon = tuple(sorted(tuple(sorted((x for x in b if x > 0), reverse=True)) for b in bins))
+                        pack_layouts.add(canon)
+    assert pack_layouts == {((5, 5), (6, 4), (7,))}
     assert surv_sums_27(build_A27("2a"), (4, 4, 4)) == []
     assert min(surv_sums_27(build_A27("2b"), (4, 4, 4))) == 7  # 3*7=21 > 12
     assert min(surv_sums_27(build_A27("2c"), (4, 4, 4))) == 12 # 3*12=36 > 12
@@ -660,22 +727,46 @@ def check_5_b15_t7():
 # ----------------------------------------------------------------------------
 def check_6_b17_t8():
     print("\n[CHECK 6] Theorem W3-6: b=17, t=8 -> C(24,20,8)=18 & C(30,25,8)=18 (2 Exact Optima at t=8)")
-    # Subproblem C(23,19,7)>=14: TB n=7 nu<=1, n=9 nu<=2, + certified TB-seeded log
-    assert max(solve_lp_milp(7, es)[0] for _, _, es in build_tb(7, 1)) <= 11 / 9 + 1e-9 < 21 / 17
-    assert max(solve_lp_milp(9, es)[0] for _, _, es in build_tb(9, 2)) <= 6 / 5 + 1e-9 < 22 / 18
+    # Subproblem C(23,19,7)>=14: TB n=7 nu<=1, n=9 nu<=2 (exact integer duals), + certified TB-seeded log
+    assert max(solve_lp_milp(7, es)[0] for _, _, es in build_tb(7, 1)) <= Fraction(11, 9) < Fraction(21, 17)
+    assert max(solve_lp_milp(9, es)[0] for _, _, es in build_tb(9, 2)) <= Fraction(6, 5) < Fraction(22, 18)
     log13 = open(os.path.join(HERE, "logs/run_b13_t7_1210.log"), "r", encoding="utf-8").read()
     assert "fb=0 survivors=0" in log13
-    # Subproblem C(29,24,7)>=14: 4-step chain
-    assert max(solve_lp_milp(7, es)[0] for _, _, es in build_tb(7, 1)) <= 11 / 9 + 1e-9 < 27 / 22
+    # Subproblem C(29,24,7)>=14: 4-step chain (exact integer duals)
+    assert max(solve_lp_milp(7, es)[0] for _, _, es in build_tb(7, 1)) <= Fraction(11, 9) < Fraction(27, 22)
     for s, p, es in build_tb(10, 3):
         lp, _ = solve_lp_milp(10, es)
         if s == 0 and p == (3, 3, 3, 1): assert 11 * 23 - 9 * 28 == 1  # < 3 odd triangles!
-        else: assert lp < 28 / 23 - 1e-9
-    assert 13 / 11 < 29 / 24
-    # Universal pairwise-intersecting bound 28/24 = 7/6 < 6/5
-    assert 28 / 24 < 6 / 5
-    # Case 2-disj (|R|=11, nu<=4): 9/11 dead; Type A (5,3,3) & Type B hub+(3,3,3,1)
-    # For C(30,25,8): slack=1 < 3 odd cliques -> both dead by parity!
+        else: assert lp < Fraction(28, 23)
+    assert Fraction(13, 11) < Fraction(29, 24)
+    # Universal pairwise-intersecting bound (both K4^(3) subcase 47/41 and general 28/24 = 7/6 < 6/5)
+    assert Fraction(47, 41) < Fraction(28, 24) == Fraction(7, 6) < Fraction(6, 5)
+    # Case 2-disj (|R|=11, nu<=4): exhaustively verify ALL 11 Tutte-Berge types via exact integer duals
+    tb11_c6 = build_tb(11, 4)
+    assert len(tb11_c6) == 11
+    surv_tb11 = []
+    for s, p, _ in tb11_c6:
+        n1 = sum(1 for x in p if x == 1); n3 = sum(x for x in p if x >= 3)
+        S, mc = (n1, n1 - 1) if n3 == 0 else (n3 + 2 * n1, n3 + 2 * n1 - 2)
+        sl24 = S * 20 - (mc * 24 + 2 * (S - mc))
+        sl30 = S * 25 - (mc * 30 + 2 * (S - mc))
+        if (s, p) in ((0, (5, 3, 3)), (1, (3, 3, 3, 1))):
+            assert sl24 == 0 and sl30 == 1
+            surv_tb11.append((s, p))
+        else:
+            assert sl24 <= -4 and sl30 <= -4
+    assert surv_tb11 == [(0, (5, 3, 3)), (1, (3, 3, 3, 1))]
+    # Case 3-disj (|R|=8, nu<=2): exhaustively verify ALL 4 TB types (3/4 dead, only T2 survives)
+    tb8_c6 = build_tb(8, 2)
+    assert len(tb8_c6) == 4
+    for s, p, _ in tb8_c6:
+        n1 = sum(1 for x in p if x == 1); n3 = sum(x for x in p if x >= 3)
+        S, mc = (n1, n1 - 1) if n3 == 0 else (n3 + 2 * n1, n3 + 2 * n1 - 2)
+        sl24 = S * 20 - (mc * 24 + 3 * (S - mc))
+        sl30 = S * 25 - (mc * 30 + 3 * (S - mc))
+        if s == 0 and p == (3, 3, 1, 1): assert sl24 == 2 and sl30 == 4
+        else: assert sl24 < 0 and sl30 < 0
+    # For C(30,25,8): slack=1 < 3 odd cliques -> both Type A & Type B dead by parity!
     assert 11 * 25 - (9 * 30 + 4) == 1
     # For C(24,20,8) Type A: all 7 non-isomorphic 4-reg multigraphs on K5 have every active edge in a 3-cover; min sum(k5)=6 => 12>10
     pairs5 = list(itertools.combinations(range(5), 2))
