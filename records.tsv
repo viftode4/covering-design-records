@@ -28,3 +28,5 @@ v	k	t	m	baseline_b	new_b	improvement	lower_bound	c_v_t	prev_holder	prev_date	dis
 19	10	6	6	230	229	-1	187	27132	Jan de Heer and Steve Muir	2005-12-12	2026-12-19	2026-12-20	W5	submissions/C_19_10_6_b229.txt	418edff76bd29b1ef3db4b95bc750ae0b9c6b8caeb0d2276dee6f650552a75c7
 20	11	6	6	172	171	-1	119	38760	Jan de Heer and Steve Muir	2006-06-26	2026-12-19	2026-12-19	W4	submissions/C_20_11_6_b171.txt	13a1e7abb0fd9151ba81cd87dc55514f93dedad4ed25516850c8e8502bd4e101
 22	11	6	6	342	324	-18	228	74613	Jan de Heer and Steve Muir	2008-09-26	2026-12-19	2026-12-19	W4	submissions/C_22_11_6_b324.txt	ac1852942b244edeb173a3c890c812b8826b4c9be1ae264810ba7ae67ab0c1bb
+56	13	4	4	935	832	-103		367290	La Jolla Covering Repository (Zenodo 19735294, v1.2)	2026-04-24	2026-12-22			submissions/C_56_13_4_b832.txt	5bfe164bd91dc616fe0c61f00a3f264857cd666dec64c46aade0b97617de9b37
+57	13	4	4	1015	999	-16		395010	La Jolla Covering Repository (Zenodo 19735294, v1.2)	2026-04-24	2026-12-22			submissions/C_57_13_4_b999.txt	151f06c2a8e23e641ec1c68395e1e6ebd18f3e66f612fb80413f3da11ae0ce14
